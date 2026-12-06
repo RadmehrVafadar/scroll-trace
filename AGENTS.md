@@ -15,6 +15,9 @@ python ridge_audit.py holdout            # apply the frozen ridge-only cutoff on
 python ridge_percentile.py calibrate --offline --output docs/ridge-percentile-calibration.json  # fit the regional percentile on E/F
 python ridge_percentile.py g --offline  # check the known one-pixel jump on G
 python ridge_percentile.py holdout      # apply the frozen percentile on H
+python crossing_audit.py calibrate --offline --output docs/flank-calibration.json --h-ranks docs/h-ridge-ranks.csv  # audit H and fit the flank rule
+python crossing_audit.py holdout        # apply the frozen CT rule on I
+python inspect_crossing.py --offline    # render the H crossing and false alarm locally
 python diagnose_texture.py --offline    # compare equal-sized A/B fits with the optional training dependencies
 python -m unittest discover -s tests -v  # run unit and real-data checks after building
 python -m unittest discover -s tests -k uniform_ct  # check border behavior on one flat CT section
@@ -37,6 +40,8 @@ scan_data.py      Pinned CT and label inputs
 evaluate.py       Paired spatial holdout evaluation
 ridge_audit.py    Ungated ridge audit on E/F and frozen evaluation on G
 ridge_percentile.py  Regional percentile calibration on E/F and evaluation on G/H
+crossing_audit.py    Per-edge H ranks, CT flank rule and fresh I evaluation
+inspect_crossing.py  Paired CT and sheet-label crops from the H audit
 build.py          Case definitions and single-file build
 viewer/           HTML template, CSS, TypeScript and the compiled viewer
 tests/            Detector, source-data and browser checks
@@ -57,3 +62,5 @@ docs/             Method and data provenance
 - Before changing the small-step continuation rule or scoring E and F, read [the continuation experiment](docs/continuation-validation.md).
 - Before auditing the texture floor or testing the ridge-only rule on G, read [the ridge audit](docs/ridge-audit.md).
 - Before testing the regional ridge percentile, read [the percentile experiment](docs/ridge-percentile.md).
+- Before interpreting H's ranks or testing I, read [the flank experiment](docs/flank-validation.md).
+- Before using tracker results to assess mesh review, read [the mesh evidence assessment](docs/mesh-review-evidence.md).

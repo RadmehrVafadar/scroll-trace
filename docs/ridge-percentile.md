@@ -76,6 +76,7 @@ The absolute ridge rule also exceeded the ceiling, by four. [Fresh H report](rid
 
 The percentile fixes how many CT steps can alert in each region.
 The share of those alerts landing on labeled same-sheet steps varied from 25/34 on G to 35/35 on H.
+The [follow-up audit](flank-validation.md) ranks all 59 H crossings, compares them to the 35 false alarms and tests a CT flank criterion on fresh region I.
 
 ## Reproduce
 

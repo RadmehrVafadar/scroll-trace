@@ -98,6 +98,7 @@ class RidgeAuditTests(unittest.TestCase):
         labels = [1] * 32 + [2] * 32
         labels[8] = 0
         mask = struct.pack("<192H", *(labels * 3))
+        observed = []
         with (
             patch("ridge_audit.SECTIONS", [0]),
             patch("ridge_audit.STARTS", [0]),
@@ -105,8 +106,19 @@ class RidgeAuditTests(unittest.TestCase):
             patch("ridge_audit.TextureDetector.score", return_value=0),
             patch("ridge_audit.ContinuationDetector.trough", return_value=55) as ridge,
         ):
-            scores = score_cube("flat", ct, mask, shape)
+            scores = score_cube(
+                "flat",
+                ct,
+                mask,
+                shape,
+                observe_small=lambda *args: observed.append(args),
+            )
         self.assertEqual(ridge.call_count, 59)
+        self.assertEqual([entry[-1] for entry in observed], scores.small)
+        self.assertEqual(
+            [entry[:-1] for entry in observed if entry[-1].crossing],
+            [(0, 32, 1, 1, 1, 2)],
+        )
         self.assertEqual(scores.duplicates, 59)
         summary = summarize(scores, 55)
         self.assertEqual(summary["ridge_checks"], 59)

@@ -51,6 +51,10 @@ HASHES = {
         "volume": "f31d9374d7d2be4eba85a96fc241c5e20072540ec1bb98fd1227ff1b7b4f65bb",
         "mask": "368ee5ad0080a5a2155406fdca5c43070758af70b71f653b0fb1dc195e4b3daa",
     },
+    "02000_02000_02000": {
+        "volume": "3725a0283223ba3eadc3faebfe9ee16897e20c836786d58a5a07000bd88f9322",
+        "mask": "ae0856d3953d3560f6bcfdb76c46555fd560fac66100e76028cf6bce2bef5223",
+    },
 }
 
 

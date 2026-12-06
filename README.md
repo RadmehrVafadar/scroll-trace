@@ -36,6 +36,10 @@ At the previous false-alarm budget, the frozen ridge cutoff caught 0/53 small cr
 A percentile calibrated on E and F recovered the 75.28% crossing on G with 25 small-step false alarms against a budget of 22.
 On fresh region H it caught 0/59 and raised 35 false alarms against a budget of 21. [Regional percentile experiment](docs/ridge-percentile.md)
 
+H's strongest true crossing ranked 438th on ridge, while the one continuation caught ranked 11th on texture.
+A CT flank check recovered that case on H and caught 0/51 on fresh region I with 15 false alarms against a budget of 19. [Ranks, CT examples and frozen test](docs/flank-validation.md)
+The available mesh-review records support an insufficient-evidence decision for a Progress Prize claim about reviewer benefit. [Mesh evidence assessment](docs/mesh-review-evidence.md)
+
 ## Quick start
 
 **Ready-built copy.** Double-click `replay.html` to open it in your browser.

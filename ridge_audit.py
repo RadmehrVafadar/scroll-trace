@@ -56,7 +56,7 @@ def collect(cube: str, cache: Path, offline: bool) -> CubeScores:
     return score_cube(cube, read("volume"), read("mask"), SHAPE)
 
 
-def score_cube(cube, ct, mask, shape):
+def score_cube(cube, ct, mask, shape, *, observe_small=None):
     ridge, texture = ContinuationDetector(ct, shape), TextureDetector(ct, shape)
     small = []
     large = dict.fromkeys(COUNTS, 0)
@@ -78,14 +78,15 @@ def score_cube(cube, ct, mask, shape):
                     crossing = before != after if before and after else None
                     size = abs(b - a)
                     if size <= 1:
-                        small.append(
-                            SmallStep(
-                                size,
-                                crossing,
-                                texture.score(z, x, a, b),
-                                ridge.trough(z, x, a, b),
-                            )
+                        step = SmallStep(
+                            size,
+                            crossing,
+                            texture.score(z, x, a, b),
+                            ridge.trough(z, x, a, b),
                         )
+                        small.append(step)
+                        if observe_small is not None:
+                            observe_small(z, x, a, b, before, after, step)
                     elif crossing is None:
                         unlabeled_large += 1
                     else:

@@ -1,0 +1,119 @@
+{
+  "frozen_calibration_sha256": "3f3948206050541f96e126761730e213b42b6a2726d13977775ac55a816cf21d",
+  "rule": {
+    "flank_offset_rows": 4,
+    "section_radius": 1,
+    "min_flank_percent_of_center": 95,
+    "min_texture": 81,
+    "min_trough_percent": 75,
+    "large_gap_percent": 10,
+    "previous_upper_tail_ppm": 619,
+    "calibration_small_fp": 60,
+    "calibration_same_sheet_small": 98932
+  },
+  "region": {
+    "cube": "02000_02000_02000",
+    "small_ct_steps": 57510,
+    "small_crossings": 51,
+    "same_sheet_small_steps": 32456,
+    "unlabeled_small_steps": 25003,
+    "previous_percentile_raw_cutoff": 80.66492726122706,
+    "large_steps": {
+      "tp": 24,
+      "fn": 53,
+      "fp": 132,
+      "tn": 2549
+    },
+    "methods": {
+      "continuation": {
+        "by_small_step": [
+          {
+            "tp": 0,
+            "fn": 31,
+            "fp": 6,
+            "tn": 22537
+          },
+          {
+            "tp": 0,
+            "fn": 20,
+            "fp": 13,
+            "tn": 9900
+          }
+        ],
+        "all": {
+          "tp": 24,
+          "fn": 104,
+          "fp": 151,
+          "tn": 34986
+        }
+      },
+      "regional_percentile": {
+        "by_small_step": [
+          {
+            "tp": 0,
+            "fn": 31,
+            "fp": 16,
+            "tn": 22527
+          },
+          {
+            "tp": 0,
+            "fn": 20,
+            "fp": 13,
+            "tn": 9900
+          }
+        ],
+        "all": {
+          "tp": 24,
+          "fn": 104,
+          "fp": 161,
+          "tn": 34976
+        }
+      },
+      "flank": {
+        "by_small_step": [
+          {
+            "tp": 0,
+            "fn": 31,
+            "fp": 12,
+            "tn": 22531
+          },
+          {
+            "tp": 0,
+            "fn": 20,
+            "fp": 3,
+            "tn": 9910
+          }
+        ],
+        "all": {
+          "tp": 24,
+          "fn": 104,
+          "fp": 147,
+          "tn": 34990
+        }
+      }
+    },
+    "flank_vs": {
+      "continuation": {
+        "rescued": 0,
+        "new_misses": 0,
+        "avoided_false_alarms": 16,
+        "new_false_alarms": 12
+      },
+      "regional_percentile": {
+        "rescued": 0,
+        "new_misses": 0,
+        "avoided_false_alarms": 22,
+        "new_false_alarms": 8
+      }
+    },
+    "budget_check": {
+      "small_fp_at_calibration_rate": 19,
+      "previous_continuation_small_fp": 19,
+      "flank_small_fp": 15,
+      "within_calibration_rate": true,
+      "within_previous_continuation": true,
+      "more_catches_than_continuation": false,
+      "meets_criterion": false
+    }
+  }
+}
