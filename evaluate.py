@@ -1,4 +1,4 @@
-"""Compare three detectors on the same fixed, label-independent sampling grid."""
+"""Compare CT detectors on the same fixed, label-independent sampling grid."""
 
 import argparse
 import hashlib
@@ -6,14 +6,23 @@ import json
 import struct
 from collections import Counter
 from pathlib import Path
+from statistics import median
 
 import scan_data
+from continuation import (
+    BAND_ENDS,
+    MIN_TEXTURE,
+    MIN_TROUGH,
+    STRONG_TEXTURE,
+    ContinuationDetector,
+)
 from detector import DEFAULT_THRESHOLD, GAP_THRESHOLD, gap_score, track
 from texture import MODEL_PATH, TEXTURE_THRESHOLD, TextureDetector
 
 # The earlier gap-detector holdouts became development cubes for texture.
 HOLDOUTS = ("07376_03024_04048", "10192_03792_03792")
 FRESH = ("00064_02664_04304", "08400_04304_03280")
+CONTINUATION_HOLDOUTS = ("00768_02152_03536", "09168_02512_02768")
 SHAPE = (scan_data.SIZE,) * 3
 SECTIONS = range(4, 256, 8)
 STARTS = range(0, 256, 64)
@@ -27,20 +36,52 @@ def outcome(crossing: bool, alert: bool) -> str:
     return "fp" if alert else "tn"
 
 
-def evaluate_cube(cube: str, ct: bytes, mask: bytes) -> dict:
-    texture = TextureDetector(ct, SHAPE)
-    totals = {
-        name: Counter(dict.fromkeys(("tp", "fp", "fn", "tn"), 0))
-        for name in ("step", "gap", "combined")
-    }
-    eligible = unscored = duplicates = 0
-    crossing_steps = [0] * 11
-    tiny = [Counter(dict.fromkeys(("tp", "fp", "fn", "tn"), 0)) for _ in range(2)]
-    paired = Counter(
+def paired_counts():
+    return Counter(
         dict.fromkeys(
             ("rescued", "new_misses", "avoided_false_alarms", "new_false_alarms"), 0
         )
     )
+
+
+def record_change(counts, crossed, before, after):
+    if before != after:
+        if crossed:
+            counts["rescued" if after else "new_misses"] += 1
+        else:
+            counts["new_false_alarms" if after else "avoided_false_alarms"] += 1
+
+
+def grid_window(plane, start, seen):
+    """Yield each seeded path and its previously unseen post-warmup edge indices."""
+    for seed in SEEDS:
+        rows = track(plane, start, start + 63, seed)
+        indices = []
+        for i in range(WARMUP + 1, len(rows)):
+            edge = (start + i, rows[i - 1], rows[i])
+            if edge not in seen:
+                seen.add(edge)
+                indices.append(i)
+        yield seed, rows, indices
+
+
+def evaluate_cube(cube: str, ct: bytes, mask: bytes, *, continuation=False) -> dict:
+    texture = TextureDetector(ct, SHAPE)
+    candidate = ContinuationDetector(ct, SHAPE) if continuation else None
+    methods = (
+        ("step", "gap", "combined", "continuation")
+        if candidate
+        else ("step", "gap", "combined")
+    )
+    totals = {
+        name: Counter(dict.fromkeys(("tp", "fp", "fn", "tn"), 0)) for name in methods
+    }
+    eligible = unscored = duplicates = 0
+    crossing_steps = [0] * 11
+    tiny = [Counter(dict.fromkeys(("tp", "fp", "fn", "tn"), 0)) for _ in range(2)]
+    alternative_tiny = [c.copy() for c in tiny]
+    paired, texture_changes = paired_counts(), paired_counts()
+    scores = {True: [], False: []}
     examples = {}
     for z in SECTIONS:
         offset = z * scan_data.SIZE**2
@@ -51,15 +92,10 @@ def evaluate_cube(cube: str, ct: bytes, mask: bytes) -> dict:
         labels = struct.unpack_from(f"<{scan_data.SIZE**2}H", mask, 2 * offset)
         seen = set()
         for start in STARTS:
-            for seed in SEEDS:
-                ys = track(plane, start, start + 63, seed)
-                for i in range(WARMUP + 1, len(ys)):
+            for seed, ys, indices in grid_window(plane, start, seen):
+                duplicates += len(ys) - WARMUP - 1 - len(indices)
+                for i in indices:
                     x, a, b = start + i, ys[i - 1], ys[i]
-                    edge = (x, a, b)
-                    if edge in seen:
-                        duplicates += 1
-                        continue
-                    seen.add(edge)
                     before = labels[a * scan_data.SIZE + x - 1]
                     after = labels[b * scan_data.SIZE + x]
                     if not before or not after:
@@ -72,20 +108,24 @@ def evaluate_cube(cube: str, ct: bytes, mask: bytes) -> dict:
                         crossing_steps[size] += 1
                     old = size >= DEFAULT_THRESHOLD
                     new = gap_score(ct, SHAPE, z, x, a, b) >= GAP_THRESHOLD
-                    combined = new
+                    combined = alternative = new
                     if size <= 1:
-                        combined = texture.score(z, x, a, b) >= TEXTURE_THRESHOLD
+                        score = texture.score(z, x, a, b)
+                        combined = score >= TEXTURE_THRESHOLD
                         tiny[size][outcome(crossed, combined)] += 1
+                        if candidate:
+                            scores[crossed].append(score)
+                            alternative = candidate.alert(z, x, a, b, score)
+                            alternative_tiny[size][outcome(crossed, alternative)] += 1
+                            record_change(
+                                texture_changes, crossed, combined, alternative
+                            )
+                    if candidate:
+                        totals["continuation"][outcome(crossed, alternative)] += 1
                     totals["step"][outcome(crossed, old)] += 1
                     totals["gap"][outcome(crossed, new)] += 1
                     totals["combined"][outcome(crossed, combined)] += 1
-                    if old != new:
-                        if crossed:
-                            paired["rescued" if new else "new_misses"] += 1
-                        else:
-                            paired[
-                                "new_false_alarms" if new else "avoided_false_alarms"
-                            ] += 1
+                    record_change(paired, crossed, old, new)
                     # Bookmarks illustrate the completed evaluation; they do not filter its counts.
                     key = (
                         "rescued"
@@ -120,7 +160,7 @@ def evaluate_cube(cube: str, ct: bytes, mask: bytes) -> dict:
                             }
                             for key in keys:
                                 examples[key] = bookmark
-    return {
+    result = {
         "cube": cube,
         "traces": len(SECTIONS) * len(STARTS) * len(SEEDS),
         "scored": eligible,
@@ -132,18 +172,63 @@ def evaluate_cube(cube: str, ct: bytes, mask: bytes) -> dict:
         "combined_by_small_step": tiny,
         "examples": examples,
     }
+    if candidate:
+        result["continuation_by_small_step"] = alternative_tiny
+        result["continuation_vs_combined"] = texture_changes
+        result["small_texture_scores"] = {
+            name: {
+                "n": len(values),
+                "median": median(values) if values else None,
+                "at_least_20": sum(v >= 20 for v in values),
+                "eligible_for_continuation": sum(v >= MIN_TEXTURE for v in values),
+            }
+            for name, values in (
+                ("crossing", scores[True]),
+                ("same_sheet", scores[False]),
+            )
+        }
+    return result
 
 
-def run(cache: Path, offline: bool) -> dict:
+def continuation_summary(holdouts):
+    totals = {}
+    for name, tiny_key in (
+        ("combined", "combined_by_small_step"),
+        ("continuation", "continuation_by_small_step"),
+    ):
+        totals[name] = {
+            "small_caught": sum(c["tp"] for r in holdouts for c in r[tiny_key]),
+            "false_alarms": sum(r["counts"][name]["fp"] for r in holdouts),
+        }
+    old, candidate = totals["combined"], totals["continuation"]
+    return {
+        "small_crossings": sum(sum(r["crossings_by_step_px"][:2]) for r in holdouts),
+        "same_sheet_steps": sum(
+            r["counts"]["gap"]["fp"] + r["counts"]["gap"]["tn"] for r in holdouts
+        ),
+        **totals,
+        "meets_criterion": candidate["small_caught"] > old["small_caught"]
+        and candidate["false_alarms"] <= old["false_alarms"],
+    }
+
+
+def run(cache: Path, offline: bool, *, continuation=False) -> dict:
     regions = []
-    for name in (*HOLDOUTS, *FRESH):
+    development = (scan_data.CUBE, *HOLDOUTS)
+    fresh = FRESH
+    cubes = (*HOLDOUTS, *FRESH)
+    if continuation:
+        development = (*development, *FRESH)
+        fresh = CONTINUATION_HOLDOUTS
+        cubes = (*development, *fresh)
+    for name in cubes:
         ct = scan_data.unpack_nrrd(
             scan_data.cube_bytes(cache, "volume", offline, name), "volume"
         )
         mask = scan_data.unpack_nrrd(
             scan_data.cube_bytes(cache, "mask", offline, name), "mask"
         )
-        result = evaluate_cube(name, ct, mask)
+        result = evaluate_cube(name, ct, mask, continuation=continuation)
         print(
             name,
             json.dumps(result["counts"]),
@@ -151,24 +236,45 @@ def run(cache: Path, offline: bool) -> dict:
             flush=True,
         )
         regions.append(result)
-    return {
+    report = {
         "step_px": DEFAULT_THRESHOLD,
         "gap_percent": GAP_THRESHOLD,
         "texture_cutoff": TEXTURE_THRESHOLD,
         "texture_model_sha256": hashlib.sha256(MODEL_PATH.read_bytes()).hexdigest(),
-        "development": [scan_data.CUBE, *HOLDOUTS],
-        "fresh": list(FRESH),
+        "development": list(development),
+        "fresh": list(fresh),
         "regions": regions,
     }
+    if continuation:
+        report["continuation_rule"] = {
+            "strong_texture": STRONG_TEXTURE,
+            "min_texture": MIN_TEXTURE,
+            "min_trough_percent": MIN_TROUGH,
+            "section_band_ends": list(BAND_ENDS),
+        }
+        report["fresh_comparison"] = continuation_summary(
+            [r for r in regions if r["cube"] in fresh]
+        )
+    return report
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache", type=Path, default=scan_data.ROOT / ".scan-cache")
     parser.add_argument("--offline", action="store_true")
+    parser.add_argument(
+        "--continuation",
+        action="store_true",
+        help="Evaluate the split-ridge rule on development cubes and fresh E and F.",
+    )
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    results = json.dumps(run(args.cache, args.offline), indent=2) + "\n"
+    results = (
+        json.dumps(
+            run(args.cache, args.offline, continuation=args.continuation), indent=2
+        )
+        + "\n"
+    )
     if args.output:
         scan_data.atomic_write(args.output, results.encode())
     else:

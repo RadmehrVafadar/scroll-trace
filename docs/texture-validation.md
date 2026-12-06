@@ -16,6 +16,7 @@ The older detectors catch zero at both sizes by construction.
 On fresh data, 84 additional alerts yielded one correct crossing at its exact labeled column.
 Overall false alarms stayed below 1% of labeled same-sheet steps in both fresh regions, at 0.62% in C and 0.87% in D.
 The small-crossing improvement seen in B transferred poorly.
+The [follow-up experiment](continuation-validation.md) measures the score shift on C and D and tests CT ridge continuation on two further regions.
 
 ## How the detector was fitted
 

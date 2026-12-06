@@ -1,0 +1,113 @@
+{
+  "frozen_calibration_sha256": "48a5d4fba6630fd2f74623519bd0dd721dc118386392ac29cc099b37c1f42f77",
+  "upper_tail_ppm": 619,
+  "region": {
+    "cube": "02256_02000_02000",
+    "ridge_checks": 56097,
+    "quota": 34,
+    "alerts_including_unlabeled": 34,
+    "min_admitted_trough_percent": 72.69342576028623,
+    "unlabeled_small_steps": 18704,
+    "same_sheet_small_steps": 37340,
+    "small_crossings": 53,
+    "large_steps": {
+      "tp": 46,
+      "fn": 55,
+      "fp": 161,
+      "tn": 3821
+    },
+    "methods": {
+      "continuation": {
+        "by_small_step": [
+          {
+            "tp": 0,
+            "fn": 39,
+            "fp": 22,
+            "tn": 24056
+          },
+          {
+            "tp": 0,
+            "fn": 14,
+            "fp": 68,
+            "tn": 13194
+          }
+        ],
+        "all": {
+          "tp": 46,
+          "fn": 108,
+          "fp": 251,
+          "tn": 41071
+        }
+      },
+      "absolute_ridge": {
+        "by_small_step": [
+          {
+            "tp": 0,
+            "fn": 39,
+            "fp": 3,
+            "tn": 24075
+          },
+          {
+            "tp": 0,
+            "fn": 14,
+            "fp": 3,
+            "tn": 13259
+          }
+        ],
+        "all": {
+          "tp": 46,
+          "fn": 108,
+          "fp": 167,
+          "tn": 41155
+        }
+      },
+      "regional_percentile": {
+        "by_small_step": [
+          {
+            "tp": 0,
+            "fn": 39,
+            "fp": 12,
+            "tn": 24066
+          },
+          {
+            "tp": 1,
+            "fn": 13,
+            "fp": 13,
+            "tn": 13249
+          }
+        ],
+        "all": {
+          "tp": 47,
+          "fn": 107,
+          "fp": 186,
+          "tn": 41136
+        }
+      }
+    }
+  },
+  "budget_check": {
+    "small_fp_at_calibration_rate": 22,
+    "previous_continuation_small_fp": 90,
+    "percentile_small_fp": 25,
+    "within_calibration_rate": false,
+    "within_previous_continuation": true,
+    "more_small_catches_than_continuation": true,
+    "meets_criterion": false
+  },
+  "known_jump": {
+    "section": 20,
+    "column": 89,
+    "rows": [
+      72,
+      73
+    ],
+    "sheet_ids": [
+      18,
+      19
+    ],
+    "trough_percent": 75.28215513786049,
+    "ct_scores_at_or_above": 15,
+    "absolute_ridge_alert": false,
+    "regional_percentile_alert": true
+  }
+}

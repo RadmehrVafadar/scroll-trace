@@ -26,6 +26,16 @@ On the two untouched cubes it recovered one of 119 such crossings and added 83 f
 Choose **Test B · 0 px** to see a sheet change on the same row.
 Choose **Test C · false alarm** to see a high texture score on a single sheet.
 
+A follow-up tested whether two nearby ridges separate in adjacent CT sections.
+On fresh regions E and F, the original texture detector and the candidate each caught 0/109 small crossings.
+The candidate reduced false alarms from 869 to 851 across 105,826 same-sheet steps. [Diagnosis and fresh test](docs/continuation-validation.md)
+
+Running the ridge check on every small step recovered four of 98 crossings skipped by the texture floor.
+At the previous false-alarm budget, the frozen ridge cutoff caught 0/53 small crossings on fresh region G and produced six small-step false alarms. [Ridge audit and region G results](docs/ridge-audit.md)
+
+A percentile calibrated on E and F recovered the 75.28% crossing on G with 25 small-step false alarms against a budget of 22.
+On fresh region H it caught 0/59 and raised 35 false alarms against a budget of 21. [Regional percentile experiment](docs/ridge-percentile.md)
+
 ## Quick start
 
 **Ready-built copy.** Double-click `replay.html` to open it in your browser.

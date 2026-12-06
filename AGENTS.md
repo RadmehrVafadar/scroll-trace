@@ -9,6 +9,13 @@ A Python builder packages the data, HTML, CSS, and compiled TypeScript into one 
 python build.py                         # fetch the pinned cubes and build all nine replay cases
 python build.py --offline               # regenerate from the ten cached NRRDs
 python evaluate.py --offline            # recompute all three detectors on the fixed grid
+python evaluate.py --continuation       # compare ridge continuation on five development cubes and E/F
+python ridge_audit.py calibrate --offline --output docs/ridge-audit.json  # run every ridge check on E/F
+python ridge_audit.py holdout            # apply the frozen ridge-only cutoff on G
+python ridge_percentile.py calibrate --offline --output docs/ridge-percentile-calibration.json  # fit the regional percentile on E/F
+python ridge_percentile.py g --offline  # check the known one-pixel jump on G
+python ridge_percentile.py holdout      # apply the frozen percentile on H
+python diagnose_texture.py --offline    # compare equal-sized A/B fits with the optional training dependencies
 python -m unittest discover -s tests -v  # run unit and real-data checks after building
 python -m unittest discover -s tests -k uniform_ct  # check border behavior on one flat CT section
 ruff check .                            # lint Python
@@ -23,10 +30,13 @@ npm run test:viewer                     # exercise replay.html offline after reb
 
 ```text
 detector.py       Ridge tracking, displacement and gap contrast scoring
+continuation.py   Small-step CT ridge continuation across sections
 texture.py        Small-step CT features and frozen tree inference
 fit_texture.py    Optional training on the original, A and B cubes
 scan_data.py      Pinned CT and label inputs
 evaluate.py       Paired spatial holdout evaluation
+ridge_audit.py    Ungated ridge audit on E/F and frozen evaluation on G
+ridge_percentile.py  Regional percentile calibration on E/F and evaluation on G/H
 build.py          Case definitions and single-file build
 viewer/           HTML template, CSS, TypeScript and the compiled viewer
 tests/            Detector, source-data and browser checks
@@ -44,3 +54,6 @@ docs/             Method and data provenance
 - Before editing the tracker, case seeds or coordinate mapping, read [the method](docs/method.md).
 - Before interpreting the small-step model or reproducing C and D, read [the fresh-region protocol](docs/texture-validation.md).
 - For the earlier two-detector comparison, read [the original protocol](docs/validation.md).
+- Before changing the small-step continuation rule or scoring E and F, read [the continuation experiment](docs/continuation-validation.md).
+- Before auditing the texture floor or testing the ridge-only rule on G, read [the ridge audit](docs/ridge-audit.md).
+- Before testing the regional ridge percentile, read [the percentile experiment](docs/ridge-percentile.md).

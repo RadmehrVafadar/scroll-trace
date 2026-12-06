@@ -1,0 +1,189 @@
+{
+  "development": [
+    "00768_02152_03536",
+    "09168_02512_02768"
+  ],
+  "known_jump_region": "02256_02000_02000",
+  "fresh_region": "01024_02152_04048",
+  "criterion": "Catch more small crossings than continuation and meet both its observed small FP count and the floored E/F small FP rate.",
+  "rule": {
+    "upper_tail_ppm": 619,
+    "percentile": 99.9381,
+    "population": "All unique post-warmup 0/1-pixel CT steps per cube, including unlabeled steps.",
+    "admission": "Count all scores >= the step score. Alert when count * 1000000 <= upper_tail_ppm * population size.",
+    "large_gap_percent": 10,
+    "absolute_ridge_percent": 76.54,
+    "small_false_alarm_budget": 60,
+    "calibration_same_sheet_small_steps": 98932
+  },
+  "regions": [
+    {
+      "cube": "00768_02152_03536",
+      "ridge_checks": 55517,
+      "quota": 34,
+      "alerts_including_unlabeled": 34,
+      "min_admitted_trough_percent": 77.42079428826418,
+      "unlabeled_small_steps": 4174,
+      "same_sheet_small_steps": 51320,
+      "small_crossings": 23,
+      "large_steps": {
+        "tp": 123,
+        "fn": 27,
+        "fp": 409,
+        "tn": 3611
+      },
+      "methods": {
+        "continuation": {
+          "by_small_step": [
+            {
+              "tp": 0,
+              "fn": 14,
+              "fp": 14,
+              "tn": 26290
+            },
+            {
+              "tp": 0,
+              "fn": 9,
+              "fp": 19,
+              "tn": 24997
+            }
+          ],
+          "all": {
+            "tp": 123,
+            "fn": 50,
+            "fp": 442,
+            "tn": 54898
+          }
+        },
+        "absolute_ridge": {
+          "by_small_step": [
+            {
+              "tp": 1,
+              "fn": 13,
+              "fp": 23,
+              "tn": 26281
+            },
+            {
+              "tp": 0,
+              "fn": 9,
+              "fp": 17,
+              "tn": 24999
+            }
+          ],
+          "all": {
+            "tp": 124,
+            "fn": 49,
+            "fp": 449,
+            "tn": 54891
+          }
+        },
+        "regional_percentile": {
+          "by_small_step": [
+            {
+              "tp": 1,
+              "fn": 13,
+              "fp": 17,
+              "tn": 26287
+            },
+            {
+              "tp": 0,
+              "fn": 9,
+              "fp": 13,
+              "tn": 25003
+            }
+          ],
+          "all": {
+            "tp": 124,
+            "fn": 49,
+            "fp": 439,
+            "tn": 54901
+          }
+        }
+      }
+    },
+    {
+      "cube": "09168_02512_02768",
+      "ridge_checks": 58122,
+      "quota": 35,
+      "alerts_including_unlabeled": 35,
+      "min_admitted_trough_percent": 75.78851744186046,
+      "unlabeled_small_steps": 10424,
+      "same_sheet_small_steps": 47612,
+      "small_crossings": 86,
+      "large_steps": {
+        "tp": 73,
+        "fn": 43,
+        "fp": 382,
+        "tn": 2492
+      },
+      "methods": {
+        "continuation": {
+          "by_small_step": [
+            {
+              "tp": 0,
+              "fn": 53,
+              "fp": 8,
+              "tn": 35487
+            },
+            {
+              "tp": 0,
+              "fn": 33,
+              "fp": 19,
+              "tn": 12098
+            }
+          ],
+          "all": {
+            "tp": 73,
+            "fn": 129,
+            "fp": 409,
+            "tn": 50077
+          }
+        },
+        "absolute_ridge": {
+          "by_small_step": [
+            {
+              "tp": 0,
+              "fn": 53,
+              "fp": 18,
+              "tn": 35477
+            },
+            {
+              "tp": 0,
+              "fn": 33,
+              "fp": 2,
+              "tn": 12115
+            }
+          ],
+          "all": {
+            "tp": 73,
+            "fn": 129,
+            "fp": 402,
+            "tn": 50084
+          }
+        },
+        "regional_percentile": {
+          "by_small_step": [
+            {
+              "tp": 0,
+              "fn": 53,
+              "fp": 24,
+              "tn": 35471
+            },
+            {
+              "tp": 0,
+              "fn": 33,
+              "fp": 6,
+              "tn": 12111
+            }
+          ],
+          "all": {
+            "tp": 73,
+            "fn": 129,
+            "fp": 412,
+            "tn": 50074
+          }
+        }
+      }
+    }
+  ]
+}

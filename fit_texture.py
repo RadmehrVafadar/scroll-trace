@@ -54,6 +54,22 @@ def patch_features(volume, coordinates):
     return np.asarray(list(describe(b - a, boxes)), dtype=np.float32).T.copy()
 
 
+def labeled_tracker_pairs(volume, mask, z):
+    """Distinct labeled small steps from the published grid on one section."""
+    edges = set()
+    plane = list(map(bytes, volume[z]))
+    for start in STARTS:
+        for seed in SEEDS:
+            ys = track(plane, start, start + 63, seed)
+            edges.update(
+                (start + i, ys[i - 1], ys[i]) for i in range(WARMUP + 1, len(ys))
+            )
+    x, a, b = np.asarray(sorted(edges)).T
+    left, right = mask[z, a, x - 1], mask[z, b, x]
+    valid = (abs(a - b) <= 1) & (left != 0) & (right != 0)
+    return np.column_stack((np.full_like(x, z), x, a, b, left != right))[valid]
+
+
 def sample_pairs(volume, mask, cube_index):
     rng = np.random.default_rng(4102 + cube_index)
     batches = []
@@ -81,42 +97,24 @@ def sample_pairs(volume, mask, cube_index):
                 )
 
         # Supplement dense voxel pairs with negatives and positives on tracker paths.
-        edges = set()
-        plane = list(map(bytes, volume[z]))
-        for start in STARTS:
-            for seed in SEEDS:
-                ys = track(plane, start, start + 63, seed)
-                edges.update(
-                    (start + i, ys[i - 1], ys[i]) for i in range(WARMUP + 1, len(ys))
-                )
-        x, a, b = np.asarray(sorted(edges)).T
-        left, right = mask[z, a, x - 1], mask[z, b, x]
-        valid = (abs(a - b) <= 1) & (left != 0) & (right != 0)
-        positives = np.flatnonzero(valid & (left != right))
-        negatives = np.flatnonzero(valid & (left == right))
+        pairs = labeled_tracker_pairs(volume, mask, z)
+        positives = np.flatnonzero(pairs[:, 4] == 1)
+        negatives = np.flatnonzero(pairs[:, 4] == 0)
         selected = np.r_[
             positives, rng.choice(negatives, min(160, len(negatives)), replace=False)
         ]
-        batches.append(
-            np.column_stack((np.full_like(x, z), x, a, b, left != right))[selected]
-        )
+        batches.append(pairs[selected])
     return np.concatenate(batches)
 
 
-def fit(cache: Path, offline: bool, output: Path):
-    def read(cube, kind, dtype):
-        raw = scan_data.cube_bytes(cache, kind, offline, cube)
-        data = scan_data.unpack_nrrd(raw, kind)
-        return np.frombuffer(data, dtype=dtype).reshape((scan_data.SIZE,) * 3)
+def read_cube(cache, offline, cube, kind):
+    raw = scan_data.cube_bytes(cache, kind, offline, cube)
+    data = scan_data.unpack_nrrd(raw, kind)
+    dtype = "u1" if kind == "volume" else "<u2"
+    return np.frombuffer(data, dtype=dtype).reshape((scan_data.SIZE,) * 3)
 
-    features, targets = [], []
-    for index, cube in enumerate((scan_data.CUBE, *HOLDOUTS)):
-        volume, mask = read(cube, "volume", "u1"), read(cube, "mask", "<u2")
-        sample = sample_pairs(volume, mask, index)
-        print(f"{cube}: {len(sample):,} training pairs", flush=True)
-        features.append(patch_features(volume, sample[:, :4]))
-        targets.append(sample[:, 4])
 
+def fit_classifier(features, targets):
     model = HistGradientBoostingClassifier(
         max_iter=300,
         max_leaf_nodes=39,
@@ -127,7 +125,20 @@ def fit(cache: Path, offline: bool, output: Path):
         random_state=4102,
     )
     with threadpool_limits(limits=4, user_api="openmp"):
-        model.fit(np.concatenate(features), np.concatenate(targets))
+        model.fit(features, targets)
+    return model
+
+
+def fit(cache: Path, offline: bool, output: Path):
+    features, targets = [], []
+    for index, cube in enumerate((scan_data.CUBE, *HOLDOUTS)):
+        volume = read_cube(cache, offline, cube, "volume")
+        mask = read_cube(cache, offline, cube, "mask")
+        sample = sample_pairs(volume, mask, index)
+        print(f"{cube}: {len(sample):,} training pairs", flush=True)
+        features.append(patch_features(volume, sample[:, :4]))
+        targets.append(sample[:, 4])
+    model = fit_classifier(np.concatenate(features), np.concatenate(targets))
     # Export the fitted numeric splits and additive leaf values for stdlib inference.
     trees = []
     for (tree,) in model._predictors:

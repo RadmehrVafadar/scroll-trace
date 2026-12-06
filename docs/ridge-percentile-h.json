@@ -1,0 +1,97 @@
+{
+  "frozen_calibration_sha256": "48a5d4fba6630fd2f74623519bd0dd721dc118386392ac29cc099b37c1f42f77",
+  "upper_tail_ppm": 619,
+  "region": {
+    "cube": "01024_02152_04048",
+    "ridge_checks": 57968,
+    "quota": 35,
+    "alerts_including_unlabeled": 35,
+    "min_admitted_trough_percent": 74.57240254928116,
+    "unlabeled_small_steps": 21839,
+    "same_sheet_small_steps": 36070,
+    "small_crossings": 59,
+    "large_steps": {
+      "tp": 98,
+      "fn": 31,
+      "fp": 561,
+      "tn": 4041
+    },
+    "methods": {
+      "continuation": {
+        "by_small_step": [
+          {
+            "tp": 0,
+            "fn": 35,
+            "fp": 12,
+            "tn": 22839
+          },
+          {
+            "tp": 1,
+            "fn": 23,
+            "fp": 22,
+            "tn": 13197
+          }
+        ],
+        "all": {
+          "tp": 99,
+          "fn": 89,
+          "fp": 595,
+          "tn": 40077
+        }
+      },
+      "absolute_ridge": {
+        "by_small_step": [
+          {
+            "tp": 0,
+            "fn": 35,
+            "fp": 13,
+            "tn": 22838
+          },
+          {
+            "tp": 0,
+            "fn": 24,
+            "fp": 12,
+            "tn": 13207
+          }
+        ],
+        "all": {
+          "tp": 98,
+          "fn": 90,
+          "fp": 586,
+          "tn": 40086
+        }
+      },
+      "regional_percentile": {
+        "by_small_step": [
+          {
+            "tp": 0,
+            "fn": 35,
+            "fp": 19,
+            "tn": 22832
+          },
+          {
+            "tp": 0,
+            "fn": 24,
+            "fp": 16,
+            "tn": 13203
+          }
+        ],
+        "all": {
+          "tp": 98,
+          "fn": 90,
+          "fp": 596,
+          "tn": 40076
+        }
+      }
+    }
+  },
+  "budget_check": {
+    "small_fp_at_calibration_rate": 21,
+    "previous_continuation_small_fp": 34,
+    "percentile_small_fp": 35,
+    "within_calibration_rate": false,
+    "within_previous_continuation": false,
+    "more_small_catches_than_continuation": false,
+    "meets_criterion": false
+  }
+}

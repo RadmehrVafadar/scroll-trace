@@ -35,6 +35,22 @@ HASHES = {
         "volume": "d2fe39d99bc886618e49eb24c46374732b4e5c59f47adab6803542ccc7e7ebcc",
         "mask": "5228ab264ad7af435ed760ed744b0bae0a19f95ccc008c9aded47c02747d28b4",
     },
+    "00768_02152_03536": {
+        "volume": "25f93185444ebe9133b867566bc64cb3c7e0a0d1ec0bf2fc06ff45d0a73992eb",
+        "mask": "9bf0863995c711cab4d2514b9b2fd4fd953514e17fe343970fc4fc1667ae50a3",
+    },
+    "09168_02512_02768": {
+        "volume": "bb624fed515e49a25a24eb88dd53a8d5292d1878df9581a9401ab1f14fa500f8",
+        "mask": "1b808d95e661752737152b7f3b9cc55f20d46fa4612da56d045c6aae167f860f",
+    },
+    "02256_02000_02000": {
+        "volume": "3e3e69713a71a270aa3907159d31f5c6698017eb72bd60ba2bfb4fbf58bbc251",
+        "mask": "eb07ead884b774d2a9db1df6cb39e0708bb3f9583bef9f52c96a7ca7857b700a",
+    },
+    "01024_02152_04048": {
+        "volume": "f31d9374d7d2be4eba85a96fc241c5e20072540ec1bb98fd1227ff1b7b4f65bb",
+        "mask": "368ee5ad0080a5a2155406fdca5c43070758af70b71f653b0fb1dc195e4b3daa",
+    },
 }
 
 
@@ -81,11 +97,14 @@ def unpack_nrrd(raw: bytes, kind: str) -> bytes:
         for line in header.decode("ascii").splitlines()
         if ": " in line
     )
-    unit = 1 if kind == "volume" else 2
-    expected = "uint8" if unit == 1 else "uint16"
+    voxel_type = fields.get("type")
+    if voxel_type == "unsigned short":
+        voxel_type = "uint16"
+    allowed = ("uint8", "unsigned char", "uint16") if kind == "volume" else ("uint16",)
+    unit = 2 if voxel_type == "uint16" else 1
     if (
-        fields.get("sizes") != "256 256 256"
-        or fields.get("type") != expected
+        fields.get("sizes") != f"{SIZE} {SIZE} {SIZE}"
+        or voxel_type not in allowed
         or fields.get("encoding") != "gzip"
         or (unit == 2 and fields.get("endian") != "little")
     ):
@@ -93,4 +112,5 @@ def unpack_nrrd(raw: bytes, kind: str) -> bytes:
     voxels = gzip.decompress(compressed)
     if len(voxels) != SIZE**3 * unit:
         raise ValueError("Incomplete NRRD voxel payload.")
-    return voxels
+    # The tracker and its fitted texture model operate on the full uint8 scale.
+    return voxels[1::2] if kind == "volume" and unit == 2 else voxels
