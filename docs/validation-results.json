@@ -1,0 +1,111 @@
+{
+  "step_px": 6,
+  "gap_percent": 10,
+  "regions": [
+    {
+      "cube": "07376_03024_04048",
+      "traces": 2048,
+      "scored": 52780,
+      "unlabeled": 11435,
+      "duplicates": 56617,
+      "counts": {
+        "step": {
+          "tp": 197,
+          "fp": 870,
+          "fn": 94,
+          "tn": 51619
+        },
+        "gap": {
+          "tp": 180,
+          "fp": 450,
+          "fn": 111,
+          "tn": 52039
+        }
+      },
+      "paired": {
+        "rescued": 5,
+        "new_misses": 22,
+        "avoided_false_alarms": 442,
+        "new_false_alarms": 22
+      },
+      "crossings_by_step_px": [
+        33,
+        32,
+        6,
+        6,
+        9,
+        8,
+        8,
+        16,
+        16,
+        20,
+        137
+      ],
+      "examples": {
+        "missed": {
+          "section": 4,
+          "start": 128,
+          "seed": 24,
+          "stop": 191,
+          "column": 137
+        },
+        "rescued": {
+          "section": 20,
+          "start": 64,
+          "seed": 24,
+          "stop": 127,
+          "column": 85
+        }
+      }
+    },
+    {
+      "cube": "10192_03792_03792",
+      "traces": 2048,
+      "scored": 32440,
+      "unlabeled": 25163,
+      "duplicates": 63229,
+      "counts": {
+        "step": {
+          "tp": 15,
+          "fp": 1287,
+          "fn": 104,
+          "tn": 31034
+        },
+        "gap": {
+          "tp": 2,
+          "fp": 106,
+          "fn": 117,
+          "tn": 32215
+        }
+      },
+      "paired": {
+        "rescued": 0,
+        "new_misses": 13,
+        "avoided_false_alarms": 1181,
+        "new_false_alarms": 0
+      },
+      "crossings_by_step_px": [
+        68,
+        21,
+        7,
+        5,
+        2,
+        1,
+        4,
+        2,
+        1,
+        0,
+        8
+      ],
+      "examples": {
+        "missed": {
+          "section": 20,
+          "start": 64,
+          "seed": 24,
+          "stop": 127,
+          "column": 71
+        }
+      }
+    }
+  ]
+}

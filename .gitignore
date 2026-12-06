@@ -1,0 +1,7 @@
+.scan-cache/
+__pycache__/
+.ruff_cache/
+replay.html
+node_modules/
+/outputs/
+/work/

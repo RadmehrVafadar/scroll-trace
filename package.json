@@ -1,0 +1,14 @@
+{
+  "name": "scroll-trace",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build:viewer": "tsc -p tsconfig.json",
+    "check:viewer": "tsc -p tsconfig.json --noEmit",
+    "test:viewer": "node tests/browser.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,531 @@
+{
+  "step_px": 6,
+  "gap_percent": 10,
+  "texture_cutoff": 63,
+  "texture_model_sha256": "fb9fdc4f214ee7828b465093604f360a89aa8857d4e6a45eaba5da07fc17cada",
+  "development": [
+    "01744_02256_04048",
+    "07376_03024_04048",
+    "10192_03792_03792"
+  ],
+  "fresh": [
+    "00064_02664_04304",
+    "08400_04304_03280"
+  ],
+  "regions": [
+    {
+      "cube": "07376_03024_04048",
+      "traces": 2048,
+      "scored": 52780,
+      "unlabeled": 11435,
+      "duplicates": 56617,
+      "counts": {
+        "step": {
+          "tp": 197,
+          "fp": 870,
+          "fn": 94,
+          "tn": 51619
+        },
+        "gap": {
+          "tp": 180,
+          "fp": 450,
+          "fn": 111,
+          "tn": 52039
+        },
+        "combined": {
+          "tp": 235,
+          "fp": 687,
+          "fn": 56,
+          "tn": 51802
+        }
+      },
+      "paired": {
+        "rescued": 5,
+        "new_misses": 22,
+        "avoided_false_alarms": 442,
+        "new_false_alarms": 22
+      },
+      "crossings_by_step_px": [
+        33,
+        32,
+        6,
+        6,
+        9,
+        8,
+        8,
+        16,
+        16,
+        20,
+        137
+      ],
+      "combined_by_small_step": [
+        {
+          "tp": 25,
+          "fp": 131,
+          "fn": 8,
+          "tn": 35679
+        },
+        {
+          "tp": 30,
+          "fp": 106,
+          "fn": 2,
+          "tn": 13680
+        }
+      ],
+      "examples": {
+        "missed": {
+          "section": 4,
+          "start": 128,
+          "seed": 24,
+          "stop": 191,
+          "column": 137
+        },
+        "tiny_fp": {
+          "section": 12,
+          "start": 0,
+          "seed": 184,
+          "stop": 63,
+          "column": 30
+        },
+        "tiny_0_fp": {
+          "section": 12,
+          "start": 0,
+          "seed": 184,
+          "stop": 63,
+          "column": 30
+        },
+        "tiny_1_fp": {
+          "section": 12,
+          "start": 0,
+          "seed": 184,
+          "stop": 63,
+          "column": 31
+        },
+        "tiny_tp": {
+          "section": 12,
+          "start": 192,
+          "seed": 88,
+          "stop": 255,
+          "column": 250
+        },
+        "tiny_1_tp": {
+          "section": 12,
+          "start": 192,
+          "seed": 88,
+          "stop": 255,
+          "column": 250
+        },
+        "rescued": {
+          "section": 20,
+          "start": 64,
+          "seed": 24,
+          "stop": 127,
+          "column": 85
+        },
+        "tiny_fn": {
+          "section": 20,
+          "start": 128,
+          "seed": 40,
+          "stop": 191,
+          "column": 165
+        },
+        "tiny_0_fn": {
+          "section": 20,
+          "start": 128,
+          "seed": 40,
+          "stop": 191,
+          "column": 165
+        },
+        "tiny_0_tp": {
+          "section": 92,
+          "start": 64,
+          "seed": 152,
+          "stop": 127,
+          "column": 105
+        },
+        "tiny_1_fn": {
+          "section": 132,
+          "start": 128,
+          "seed": 168,
+          "stop": 191,
+          "column": 133
+        }
+      }
+    },
+    {
+      "cube": "10192_03792_03792",
+      "traces": 2048,
+      "scored": 32440,
+      "unlabeled": 25163,
+      "duplicates": 63229,
+      "counts": {
+        "step": {
+          "tp": 15,
+          "fp": 1287,
+          "fn": 104,
+          "tn": 31034
+        },
+        "gap": {
+          "tp": 2,
+          "fp": 106,
+          "fn": 117,
+          "tn": 32215
+        },
+        "combined": {
+          "tp": 37,
+          "fp": 308,
+          "fn": 82,
+          "tn": 32013
+        }
+      },
+      "paired": {
+        "rescued": 0,
+        "new_misses": 13,
+        "avoided_false_alarms": 1181,
+        "new_false_alarms": 0
+      },
+      "crossings_by_step_px": [
+        68,
+        21,
+        7,
+        5,
+        2,
+        1,
+        4,
+        2,
+        1,
+        0,
+        8
+      ],
+      "combined_by_small_step": [
+        {
+          "tp": 22,
+          "fp": 119,
+          "fn": 46,
+          "tn": 21851
+        },
+        {
+          "tp": 13,
+          "fp": 83,
+          "fn": 8,
+          "tn": 6218
+        }
+      ],
+      "examples": {
+        "missed": {
+          "section": 20,
+          "start": 64,
+          "seed": 24,
+          "stop": 127,
+          "column": 71
+        },
+        "tiny_tp": {
+          "section": 20,
+          "start": 64,
+          "seed": 24,
+          "stop": 127,
+          "column": 71
+        },
+        "tiny_1_tp": {
+          "section": 20,
+          "start": 64,
+          "seed": 24,
+          "stop": 127,
+          "column": 71
+        },
+        "tiny_fn": {
+          "section": 60,
+          "start": 64,
+          "seed": 232,
+          "stop": 127,
+          "column": 93
+        },
+        "tiny_0_fn": {
+          "section": 60,
+          "start": 64,
+          "seed": 232,
+          "stop": 127,
+          "column": 93
+        },
+        "tiny_0_tp": {
+          "section": 68,
+          "start": 64,
+          "seed": 232,
+          "stop": 127,
+          "column": 85
+        },
+        "tiny_fp": {
+          "section": 76,
+          "start": 128,
+          "seed": 232,
+          "stop": 191,
+          "column": 151
+        },
+        "tiny_1_fp": {
+          "section": 76,
+          "start": 128,
+          "seed": 232,
+          "stop": 191,
+          "column": 151
+        },
+        "tiny_0_fp": {
+          "section": 84,
+          "start": 128,
+          "seed": 40,
+          "stop": 191,
+          "column": 152
+        }
+      }
+    },
+    {
+      "cube": "00064_02664_04304",
+      "traces": 2048,
+      "scored": 62258,
+      "unlabeled": 4573,
+      "duplicates": 54001,
+      "counts": {
+        "step": {
+          "tp": 139,
+          "fp": 957,
+          "fn": 39,
+          "tn": 61123
+        },
+        "gap": {
+          "tp": 113,
+          "fp": 349,
+          "fn": 65,
+          "tn": 61731
+        },
+        "combined": {
+          "tp": 113,
+          "fp": 386,
+          "fn": 65,
+          "tn": 61694
+        }
+      },
+      "paired": {
+        "rescued": 1,
+        "new_misses": 27,
+        "avoided_false_alarms": 615,
+        "new_false_alarms": 7
+      },
+      "crossings_by_step_px": [
+        7,
+        19,
+        5,
+        3,
+        2,
+        3,
+        8,
+        6,
+        13,
+        17,
+        95
+      ],
+      "combined_by_small_step": [
+        {
+          "tp": 0,
+          "fp": 13,
+          "fn": 7,
+          "tn": 45419
+        },
+        {
+          "tp": 0,
+          "fp": 24,
+          "fn": 19,
+          "tn": 13112
+        }
+      ],
+      "examples": {
+        "tiny_fp": {
+          "section": 4,
+          "start": 0,
+          "seed": 248,
+          "stop": 63,
+          "column": 53
+        },
+        "tiny_1_fp": {
+          "section": 4,
+          "start": 0,
+          "seed": 248,
+          "stop": 63,
+          "column": 53
+        },
+        "tiny_0_fp": {
+          "section": 4,
+          "start": 0,
+          "seed": 248,
+          "stop": 63,
+          "column": 55
+        },
+        "missed": {
+          "section": 12,
+          "start": 0,
+          "seed": 216,
+          "stop": 63,
+          "column": 11
+        },
+        "tiny_fn": {
+          "section": 12,
+          "start": 0,
+          "seed": 216,
+          "stop": 63,
+          "column": 11
+        },
+        "tiny_1_fn": {
+          "section": 12,
+          "start": 0,
+          "seed": 216,
+          "stop": 63,
+          "column": 11
+        },
+        "tiny_0_fn": {
+          "section": 28,
+          "start": 0,
+          "seed": 8,
+          "stop": 63,
+          "column": 34
+        },
+        "rescued": {
+          "section": 132,
+          "start": 0,
+          "seed": 200,
+          "stop": 63,
+          "column": 34
+        }
+      }
+    },
+    {
+      "cube": "08400_04304_03280",
+      "traces": 2048,
+      "scored": 51923,
+      "unlabeled": 13175,
+      "duplicates": 55734,
+      "counts": {
+        "step": {
+          "tp": 247,
+          "fp": 789,
+          "fn": 139,
+          "tn": 50748
+        },
+        "gap": {
+          "tp": 214,
+          "fp": 404,
+          "fn": 172,
+          "tn": 51133
+        },
+        "combined": {
+          "tp": 215,
+          "fp": 450,
+          "fn": 171,
+          "tn": 51087
+        }
+      },
+      "paired": {
+        "rescued": 6,
+        "new_misses": 39,
+        "avoided_false_alarms": 413,
+        "new_false_alarms": 28
+      },
+      "crossings_by_step_px": [
+        60,
+        33,
+        14,
+        10,
+        9,
+        13,
+        12,
+        18,
+        31,
+        39,
+        147
+      ],
+      "combined_by_small_step": [
+        {
+          "tp": 0,
+          "fp": 16,
+          "fn": 60,
+          "tn": 34882
+        },
+        {
+          "tp": 1,
+          "fp": 30,
+          "fn": 32,
+          "tn": 13423
+        }
+      ],
+      "examples": {
+        "missed": {
+          "section": 4,
+          "start": 0,
+          "seed": 24,
+          "stop": 63,
+          "column": 27
+        },
+        "tiny_fn": {
+          "section": 4,
+          "start": 0,
+          "seed": 24,
+          "stop": 63,
+          "column": 27
+        },
+        "tiny_1_fn": {
+          "section": 4,
+          "start": 0,
+          "seed": 24,
+          "stop": 63,
+          "column": 27
+        },
+        "tiny_0_fn": {
+          "section": 4,
+          "start": 64,
+          "seed": 104,
+          "stop": 127,
+          "column": 111
+        },
+        "tiny_fp": {
+          "section": 36,
+          "start": 128,
+          "seed": 8,
+          "stop": 191,
+          "column": 138
+        },
+        "tiny_0_fp": {
+          "section": 36,
+          "start": 128,
+          "seed": 8,
+          "stop": 191,
+          "column": 138
+        },
+        "tiny_tp": {
+          "section": 68,
+          "start": 0,
+          "seed": 56,
+          "stop": 63,
+          "column": 44
+        },
+        "tiny_1_tp": {
+          "section": 68,
+          "start": 0,
+          "seed": 56,
+          "stop": 63,
+          "column": 44
+        },
+        "rescued": {
+          "section": 140,
+          "start": 64,
+          "seed": 104,
+          "stop": 127,
+          "column": 73
+        },
+        "tiny_1_fp": {
+          "section": 164,
+          "start": 64,
+          "seed": 200,
+          "stop": 127,
+          "column": 114
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Scroll Trace | Layer jump replay</title>
+  <style>__INLINE_CSS__</style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap mast-inner">
+      <div class="brand">
+        <svg width="32" height="28" viewBox="0 0 32 28" fill="none" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <path d="M2 11c7 1 8-8 15-8 6 0 7 6 13 5"/>
+            <path d="M2 17c7 1 9-8 15-8s7 6 13 5"/>
+            <path d="M2 23c7 1 9-8 15-8s7 6 13 5"/>
+          </g>
+        </svg>
+        Scroll Trace
+      </div>
+      <nav class="page-links" aria-label="Replay details">
+        <a href="#validation">Test results</a>
+        <a class="method-link" href="#method">Data &amp; method</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="page-head">
+      <div class="intro">
+        <h1>Layer jump replay</h1>
+        <p>Follow a tracker across hand-labeled papyrus in Herculaneum Scroll 1.</p>
+      </div>
+      <div class="example-picker">
+        <label for="cases">Trace example</label>
+        <select id="cases">
+          <optgroup id="dev-cases" label="Development"></optgroup>
+          <optgroup id="fresh-cases" label="Untouched test regions"></optgroup>
+        </select>
+      </div>
+    </div>
+    <noscript>This replay uses JavaScript. Enable it in your browser to inspect the CT sections.</noscript>
+    <div class="workspace">
+      <section class="scan-panel" aria-label="CT replay">
+        <div class="scan-header">
+          <h2>CT section <span id="section-num"></span></h2>
+          <label class="overlay-toggle"><input type="checkbox" id="reference" checked> Show sheet labels</label>
+        </div>
+        <svg id="scan" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 84" role="img" aria-labelledby="scan-title scan-desc">
+          <title id="scan-title">CT section with tracker path</title>
+          <desc id="scan-desc">Use the column slider to inspect the path one point at a time.</desc>
+          <image id="ct-image" x="0" y="0" width="256" height="256"/>
+          <image id="mask-image" x="0" y="0" width="256" height="256"/>
+          <line id="cursor" class="cursor"/>
+          <polyline id="trace-back" class="trace back"/>
+          <polyline id="trace" class="trace"/>
+          <circle id="seed" r="0.9" class="seed"/>
+          <circle id="point" r="1.25" class="point"/>
+        </svg>
+        <div class="legend">
+          <span><i class="path-key"></i>Tracker</span>
+          <span id="start-key"><i class="start-key"></i><span id="first-sheet"></span></span>
+          <span id="other-key"><i class="other-key"></i><span id="second-sheet"></span></span>
+        </div>
+        <div class="transport">
+          <div class="scrub-head">
+            <label for="column">Trace column <output id="column-value" for="column"></output></label>
+            <button type="button" id="event">Go to event</button>
+          </div>
+          <input id="column" type="range" min="0" max="1" value="0">
+          <div class="play-row">
+            <div class="play-buttons">
+              <button type="button" class="primary" id="play"><span id="play-icon" aria-hidden="true"></span><span id="play-text">Replay</span></button>
+              <button type="button" id="previous" class="step-button" aria-label="Previous column" title="Previous column">‹</button>
+              <button type="button" id="next" class="step-button" aria-label="Next column" title="Next column">›</button>
+            </div>
+            <span id="span-caption" class="range-caption"></span>
+          </div>
+        </div>
+      </section>
+      <aside class="inspector" aria-label="Detector results">
+        <div class="mode-control">
+          <label for="detector">Detector</label>
+          <select id="detector">
+            <option value="combined">CT gap + texture</option>
+            <option value="gap">CT gap contrast</option>
+            <option value="step">Step size (original)</option>
+          </select>
+        </div>
+        <div class="inspector-top"><h2>At the cursor</h2><span id="position"></span></div>
+        <h3 id="verdict">Reading trace</h3>
+        <p id="explanation"></p>
+        <dl class="readings">
+          <div><dt>Hand labels</dt><dd id="label-change"></dd></div>
+          <div><dt>Tracker step</dt><dd id="step-value"></dd></div>
+          <div><dt id="signal-name">CT gap</dt><dd id="gap-value"></dd></div>
+        </dl>
+        <div class="chart-header"><h2 id="chart-title">CT gap contrast</h2><span id="chart-scale"></span></div>
+        <svg id="chart" viewBox="0 0 300 73" preserveAspectRatio="none" role="img" aria-label="Detector score and alert threshold across the trace">
+          <line x1="1" x2="299" y1="67" y2="67" class="chart-base"/>
+          <line id="limit" x1="1" x2="299" class="chart-limit"/>
+          <polyline id="signal" class="chart-line"/>
+          <line id="chart-cursor" y1="3" y2="67" class="chart-cursor"/>
+          <circle id="chart-point" r="3.2" class="chart-point"/>
+        </svg>
+        <div class="chart-legend"><span><i></i><span id="series-label">Contrast</span></span><span><i></i>Threshold</span></div>
+        <div class="threshold">
+          <label for="cutoff"><span id="cutoff-label">Alert threshold</span><output for="cutoff" id="cutoff-value"></output></label>
+          <input type="range" id="cutoff" min="1" max="100" step="1" value="10">
+          <p id="threshold-help"></p>
+        </div>
+      </aside>
+    </div>
+    <section id="validation" aria-labelledby="validation-title">
+      <h2 id="validation-title">Tests on untouched regions</h2>
+      <p id="validation-summary"></p>
+      <div class="results-scroll">
+        <table>
+          <thead id="result-head"><tr><th scope="col">Region</th><th scope="col">Detector</th><th scope="col">0 px caught</th><th scope="col">1 px caught</th><th scope="col">All caught</th><th scope="col">False alarms</th></tr></thead>
+          <tbody id="results-body"></tbody>
+        </table>
+      </div>
+      <p class="table-note">Counts require an alert at the exact crossing column. Fixed cutoffs are 6 px for step size, 10% for a gap and 63/100 for texture. The slider changes the replay above.</p>
+      <details class="dev-results">
+        <summary>Development results for Tests A and B</summary>
+        <div class="results-scroll"><table><thead id="development-head"></thead><tbody id="development-body"></tbody></table></div>
+      </details>
+    </section>
+    <details id="method">
+      <summary>Data &amp; method</summary>
+      <div class="method-grid">
+        <section>
+          <h2>Source scan</h2>
+          <p>PHerc. Paris 4, current cube <code id="source-cube">01744_02256_04048</code>. Each view is a crop of a real 256 × 256 CT section. Colors show the published sheet-instance labels.</p>
+          <p>EduceLab-Scrolls, © EduceLab / University of Kentucky. Manual instance labels from the Vesuvius Challenge.</p>
+          <p class="source-links"><a id="source-files" href="https://dl.ash2txt.org/full-scrolls/Scroll1/PHercParis4.volpkg/volumetric-instance-labels/instance-labels-harmonized/01744_02256_04048/">Source files</a> · <a href="https://doi.org/10.48550/arXiv.2304.02084">Dataset paper</a> · <a href="https://dl.ash2txt.org/LICENSE.txt">Data terms</a></p>
+        </section>
+        <section>
+          <h2>How to read the replay</h2>
+          <p>Each step advances one column, even when the row stays the same. The 6 px rule uses row displacement. The gap detector looks for a dark band between the rows in neighboring CT sections.</p>
+          <p>At zero or one pixel, the combined detector compares CT texture on both sides of the step. On larger moves it uses the gap detector. The texture model was fitted on the original cube and regions A and B. The cutoffs were frozen before opening C or D.</p>
+          <p>A change between two nonzero manual sheet IDs marks a crossing. All three detectors see the same CT and tracker path. The hand labels supply the training examples and the independent test answers.</p>
+        </section>
+      </div>
+    </details>
+  </main>
+  <script type="application/json" id="replay-data">__REPLAY_DATA__</script>
+  <script>__VIEWER_JS__</script>
+</body>
+</html>
