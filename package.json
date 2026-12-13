@@ -3,9 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "build:viewer": "tsc -p tsconfig.json",
-    "check:viewer": "tsc -p tsconfig.json --noEmit",
-    "test:viewer": "node tests/browser.cjs"
+    "build:viewer": "tsc -p tsconfig.json && tsc -p tsconfig.surface.json && tsc -p tsconfig.exhibit.json",
+    "check:viewer": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.surface.json --noEmit && tsc -p tsconfig.exhibit.json --noEmit",
+    "test:viewer": "node tests/browser.cjs",
+    "test:surface": "node tests/surface.cjs",
+    "test:spatial-demo": "node tests/spatial-demo.cjs",
+    "test:exhibit": "node tests/exhibit.cjs"
   },
   "devDependencies": {
     "playwright": "1.62.1",

@@ -13,11 +13,12 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from scan_data import CUBE, ROOT, SIZE, SOURCE, atomic_write, unpack_nrrd
+from scan_data import CUBE, ROOT, SIZE, SOURCE, SURFACE_TEST, atomic_write, unpack_nrrd
 from surface_benchmark import HOLDOUT, STEP, WIDTH, guides, labels_at, load_pair
 from surface_grow import grow, unit, write_tifxyz
 
 SEMANTIC_HASHES = {
+    **{key: row["semantic"] for key, row in SURFACE_TEST.items() if "semantic" in row},
     CUBE: "3fb97981b9d474027edc17033bf1d117cb982240caa44c5aa1d4fa07270f66ec",
     "02256_02512_04816": "c571bbe7fa25050f18585a1123cb2a3436cc6d0b87a977c640306adbd2d66b99",
     "07632_03024_04304": "7999a8da2aa6459d54bf0827b61a425751aaaa234f43625b6507d76927517c62",
@@ -104,7 +105,7 @@ def native_command(binary, args, folder):
     return log.stdout + log.stderr
 
 
-def run_region(region, bin_dir, offline, workers, development):
+def run_region(region, bin_dir, offline, workers, development, *, evaluate=None):
     ct, labels = load_pair(region, offline)
     seeds = list(guides(labels))
     selected = np.linspace(0, len(seeds) - 1, min(2 if development else 8, len(seeds))).round().astype(int)
@@ -137,6 +138,8 @@ def run_region(region, bin_dir, offline, workers, development):
             if "Loaded normal grid" not in log:
                 raise RuntimeError("The native comparison did not load the predicted-surface normal grids.")
             reference = intersect_rays(read_mesh(out), base, normal, unit(rail[-1] - rail[0]))
+            if evaluate is not None:
+                return evaluate(int(index), ct, labels, sheet, rail, base, normal, grown, reference)
             corridor = base[:, :, None, :] + np.arange(-WIDTH, WIDTH + 1)[None, None, :, None] * normal
             eligible = (labels_at(labels, corridor) == sheet).any(axis=-1)
             eligible[middle - 1:middle + 2] = False

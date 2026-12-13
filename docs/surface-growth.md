@@ -1,6 +1,8 @@
 # Growing a sheet from four marks
 
 Scroll Trace turns an ordered line on a visible sheet into a small VC3D TIFXYZ surface.
+This page covers the original profile mode and its five-region evaluation.
+The [center-tracing follow-up](surface-validation.md) adds a second, wider demonstration, direct VC3D guide import, an interactive viewer and a separate 20-region comparison.
 
 ## Why
 
@@ -50,7 +52,7 @@ One holdout cube has no matching public semantic mask and is excluded from this 
 
 Use Python 3.12 and a CPU.
 The core grower uses NumPy and Pillow, with Zarr for OME-Zarr input and fsspec for public HTTP volumes.
-OpenCV is used only by the optical-flow comparison.
+OpenCV supplies the optical-flow comparison and the newer cautious mask.
 
 ```sh
 python -m pip install -r requirements-surface.txt

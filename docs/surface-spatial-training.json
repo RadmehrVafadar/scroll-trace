@@ -1,0 +1,406 @@
+{
+  "selected": {
+    "report": "early-average-validation.json",
+    "setting": "setting_15",
+    "checkpoint": "early-average/averaged.npz",
+    "decoder": {
+      "contact": 20,
+      "ensemble": 3,
+      "log_target": true,
+      "support_floor": 0,
+      "path_cost": 0,
+      "lateral": 0,
+      "prior_pull": 0,
+      "slope_hint": 0,
+      "adaptive": 0.9,
+      "repair": 6
+    },
+    "validation": {
+      "previous": {
+        "eligible": 847067,
+        "target": 814683,
+        "other_sheet": 5385,
+        "unlabeled": 26999,
+        "outside": 0,
+        "charts_touching_other": 195
+      },
+      "former": {
+        "eligible": 769996,
+        "target": 729101,
+        "other_sheet": 4926,
+        "unlabeled": 35969,
+        "outside": 0,
+        "charts_touching_other": 184
+      },
+      "previous_10192": {
+        "eligible": 395270,
+        "target": 373635,
+        "other_sheet": 3225,
+        "unlabeled": 18410,
+        "outside": 0,
+        "charts_touching_other": 115
+      },
+      "former_10192": {
+        "eligible": 421981,
+        "target": 394541,
+        "other_sheet": 2522,
+        "unlabeled": 24918,
+        "outside": 0,
+        "charts_touching_other": 101
+      }
+    },
+    "native": {
+      "vertices": 1225,
+      "area_mm2": 0.047480761039657295,
+      "p95_normal_change_voxels": 8.031576661014702,
+      "max_normal_change_voxels": 35.507118947803995
+    },
+    "worst_goal_margin_pp": -0.52948996888203
+  },
+  "sweeps": [
+    {
+      "report": "early-average-validation.json",
+      "settings": 26,
+      "all_four_goals_met": 0,
+      "best_balanced": {
+        "report": "early-average-validation.json",
+        "setting": "setting_15",
+        "checkpoint": "early-average/averaged.npz",
+        "decoder": {
+          "contact": 20,
+          "ensemble": 3,
+          "log_target": true,
+          "support_floor": 0,
+          "path_cost": 0,
+          "lateral": 0,
+          "prior_pull": 0,
+          "slope_hint": 0,
+          "adaptive": 0.9,
+          "repair": 6
+        },
+        "validation": {
+          "previous": {
+            "eligible": 847067,
+            "target": 814683,
+            "other_sheet": 5385,
+            "unlabeled": 26999,
+            "outside": 0,
+            "charts_touching_other": 195
+          },
+          "former": {
+            "eligible": 769996,
+            "target": 729101,
+            "other_sheet": 4926,
+            "unlabeled": 35969,
+            "outside": 0,
+            "charts_touching_other": 184
+          },
+          "previous_10192": {
+            "eligible": 395270,
+            "target": 373635,
+            "other_sheet": 3225,
+            "unlabeled": 18410,
+            "outside": 0,
+            "charts_touching_other": 115
+          },
+          "former_10192": {
+            "eligible": 421981,
+            "target": 394541,
+            "other_sheet": 2522,
+            "unlabeled": 24918,
+            "outside": 0,
+            "charts_touching_other": 101
+          }
+        },
+        "native": {
+          "vertices": 1225,
+          "area_mm2": 0.047480761039657295,
+          "p95_normal_change_voxels": 8.031576661014702,
+          "max_normal_change_voxels": 35.507118947803995
+        },
+        "worst_goal_margin_pp": -0.52948996888203
+      }
+    },
+    {
+      "report": "epoch-01-adaptive-validation.json",
+      "settings": 20,
+      "all_four_goals_met": 0,
+      "best_balanced": {
+        "report": "epoch-01-adaptive-validation.json",
+        "setting": "setting_07",
+        "checkpoint": "checkpoints/epoch-01.npz",
+        "decoder": {
+          "contact": 25,
+          "ensemble": 2,
+          "log_target": true,
+          "support_floor": 0,
+          "path_cost": 0,
+          "lateral": 0,
+          "prior_pull": 0,
+          "slope_hint": 0,
+          "adaptive": 1.35,
+          "repair": 6
+        },
+        "validation": {
+          "previous": {
+            "eligible": 847067,
+            "target": 813586,
+            "other_sheet": 5707,
+            "unlabeled": 27774,
+            "outside": 0,
+            "charts_touching_other": 202
+          },
+          "former": {
+            "eligible": 769996,
+            "target": 727681,
+            "other_sheet": 5018,
+            "unlabeled": 37297,
+            "outside": 0,
+            "charts_touching_other": 190
+          },
+          "previous_10192": {
+            "eligible": 395270,
+            "target": 372894,
+            "other_sheet": 3365,
+            "unlabeled": 19011,
+            "outside": 0,
+            "charts_touching_other": 117
+          },
+          "former_10192": {
+            "eligible": 421981,
+            "target": 393567,
+            "other_sheet": 2624,
+            "unlabeled": 25790,
+            "outside": 0,
+            "charts_touching_other": 104
+          }
+        },
+        "native": {
+          "vertices": 1225,
+          "area_mm2": 0.047178767405338516,
+          "p95_normal_change_voxels": 8.704575691372172,
+          "max_normal_change_voxels": 26.276412039995204
+        },
+        "worst_goal_margin_pp": -0.7334785215448089
+      }
+    },
+    {
+      "report": "epoch-01-validation.json",
+      "settings": 35,
+      "all_four_goals_met": 0,
+      "best_balanced": {
+        "report": "epoch-01-validation.json",
+        "setting": "setting_07",
+        "checkpoint": "checkpoints/epoch-01.npz",
+        "decoder": {
+          "contact": 20,
+          "ensemble": 2,
+          "log_target": true,
+          "support_floor": 0,
+          "path_cost": 0,
+          "lateral": 0,
+          "prior_pull": 0,
+          "slope_hint": 0,
+          "adaptive": 0,
+          "repair": 0
+        },
+        "validation": {
+          "previous": {
+            "eligible": 847067,
+            "target": 814016,
+            "other_sheet": 5497,
+            "unlabeled": 27554,
+            "outside": 0,
+            "charts_touching_other": 206
+          },
+          "former": {
+            "eligible": 769996,
+            "target": 726621,
+            "other_sheet": 4906,
+            "unlabeled": 38469,
+            "outside": 0,
+            "charts_touching_other": 189
+          },
+          "previous_10192": {
+            "eligible": 395270,
+            "target": 372876,
+            "other_sheet": 3215,
+            "unlabeled": 19179,
+            "outside": 0,
+            "charts_touching_other": 118
+          },
+          "former_10192": {
+            "eligible": 421981,
+            "target": 392721,
+            "other_sheet": 2564,
+            "unlabeled": 26696,
+            "outside": 0,
+            "charts_touching_other": 102
+          }
+        },
+        "native": {
+          "vertices": 1225,
+          "area_mm2": 0.0506762403651221,
+          "p95_normal_change_voxels": 10.063345804810535,
+          "max_normal_change_voxels": 35.58070893585683
+        },
+        "worst_goal_margin_pp": -0.933961481678085
+      }
+    },
+    {
+      "report": "epoch-02-validation.json",
+      "settings": 24,
+      "all_four_goals_met": 0,
+      "best_balanced": {
+        "report": "epoch-02-validation.json",
+        "setting": "setting_08",
+        "checkpoint": "checkpoints/epoch-02.npz",
+        "decoder": {
+          "contact": 13,
+          "ensemble": 2,
+          "log_target": false,
+          "support_floor": 0.14,
+          "path_cost": 0,
+          "lateral": 0.045,
+          "prior_pull": 0,
+          "slope_hint": 0,
+          "adaptive": 0,
+          "repair": 0
+        },
+        "validation": {
+          "previous": {
+            "eligible": 847067,
+            "target": 804544,
+            "other_sheet": 4484,
+            "unlabeled": 38039,
+            "outside": 0,
+            "charts_touching_other": 175
+          },
+          "former": {
+            "eligible": 769996,
+            "target": 718597,
+            "other_sheet": 4077,
+            "unlabeled": 47322,
+            "outside": 0,
+            "charts_touching_other": 165
+          },
+          "previous_10192": {
+            "eligible": 395270,
+            "target": 367081,
+            "other_sheet": 2823,
+            "unlabeled": 25366,
+            "outside": 0,
+            "charts_touching_other": 106
+          },
+          "former_10192": {
+            "eligible": 421981,
+            "target": 388071,
+            "other_sheet": 1984,
+            "unlabeled": 31926,
+            "outside": 0,
+            "charts_touching_other": 88
+          }
+        },
+        "native": {
+          "vertices": 1225,
+          "area_mm2": 0.05439034741026885,
+          "p95_normal_change_voxels": 9.240391690284014,
+          "max_normal_change_voxels": 38.13986772298815
+        },
+        "worst_goal_margin_pp": -2.035906829928362
+      }
+    },
+    {
+      "report": "hard-focus-validation.json",
+      "settings": 26,
+      "all_four_goals_met": 0,
+      "best_balanced": {
+        "report": "hard-focus-validation.json",
+        "setting": "setting_18",
+        "checkpoint": "hard-focus/epoch-01.npz",
+        "decoder": {
+          "contact": 25,
+          "ensemble": 3,
+          "log_target": true,
+          "support_floor": 0,
+          "path_cost": 0,
+          "lateral": 0,
+          "prior_pull": 0,
+          "slope_hint": 0,
+          "adaptive": 1.35,
+          "repair": 6
+        },
+        "validation": {
+          "previous": {
+            "eligible": 847067,
+            "target": 814624,
+            "other_sheet": 5588,
+            "unlabeled": 26855,
+            "outside": 0,
+            "charts_touching_other": 196
+          },
+          "former": {
+            "eligible": 769996,
+            "target": 729223,
+            "other_sheet": 4782,
+            "unlabeled": 35991,
+            "outside": 0,
+            "charts_touching_other": 177
+          },
+          "previous_10192": {
+            "eligible": 395270,
+            "target": 373686,
+            "other_sheet": 3398,
+            "unlabeled": 18186,
+            "outside": 0,
+            "charts_touching_other": 119
+          },
+          "former_10192": {
+            "eligible": 421981,
+            "target": 394596,
+            "other_sheet": 2455,
+            "unlabeled": 24930,
+            "outside": 0,
+            "charts_touching_other": 98
+          }
+        },
+        "native": {
+          "vertices": 1225,
+          "area_mm2": 0.045224522210652575,
+          "p95_normal_change_voxels": 8.223699424415832,
+          "max_normal_change_voxels": 21.561152823735046
+        },
+        "worst_goal_margin_pp": -0.7483277253522909
+      }
+    }
+  ],
+  "fitting_runs": {
+    "checkpoints": [
+      {
+        "epoch": 1,
+        "training_windows": 2997,
+        "loss": 0.35240225439712847,
+        "dense_loss": 0.27149305074740776,
+        "peak_rss_kib": 3464136
+      },
+      {
+        "epoch": 2,
+        "training_windows": 2947,
+        "loss": 0.32874315821359956,
+        "dense_loss": 0.2669322051444133,
+        "peak_rss_kib": 3466396
+      }
+    ],
+    "hard-focus": [
+      {
+        "epoch": 1,
+        "training_windows": 2821,
+        "loss": 0.34392641092796183,
+        "dense_loss": 0.2808740140486592,
+        "peak_rss_kib": 3460972
+      }
+    ]
+  },
+  "peak_cgroup_bytes_through_freeze": 13260886016,
+  "rule": "Prefer passing every validation domain. Then prefer improvement in both native geometry measures. Rank by the minimum target or fivefold contact headroom over the four domains, minus a quarter of normalized native roughness."
+}

@@ -117,7 +117,26 @@ def connect_anchors(profiles, anchors, reach, step):
     return height
 
 
-def grow(volume, anchors, half_width=24, step=2, *, comparisons=False):
+def refine(volume, profile, base, normal, width, step, *, center_only=False):
+    """Return the center, its cautious subset and the optical flow reference."""
+    from surface_center import advect, cautious_mask, center_offsets
+
+    if volume.dtype != np.uint8:
+        raise ValueError("Center modes require an 8-bit CT scan.")
+    depth = np.arange(-width - 10, width + 11)
+    slab = sample(volume, base[..., None, :] + depth[:, None] * normal)
+    previous = (profile - base) @ normal
+    centered = center_offsets(slab, previous, width)
+    mesh = base + centered[..., None] * normal
+    mesh[~np.isfinite(sample(volume, mesh))] = np.nan
+    if center_only:
+        return mesh
+    motion = advect(slab, width, step)
+    keep = cautious_mask(slab, previous, centered, motion)
+    return mesh, np.where(keep[..., None], mesh, np.nan), base + motion[..., None] * normal
+
+
+def grow(volume, anchors, half_width=24, step=2, *, comparisons=False, mode="profile"):
     """Return a TIFXYZ grid. Missing CT support is represented by NaN vertices."""
     base, normal = seed_grid(volume, anchors, half_width, step)
     middle, cols = len(base) // 2, base.shape[1]
@@ -160,6 +179,16 @@ def grow(volume, anchors, half_width=24, step=2, *, comparisons=False):
             supported[row] = supported[row - direction] & np.isfinite(previous).all(axis=-1)
     mesh = base + heights[:, :, None] * normal
     mesh[~supported] = np.nan
+    if mode == "center":
+        mesh = refine(volume, mesh, base, normal, half_width, step, center_only=True)
+    elif mode == "cautious":
+        _, mesh, _ = refine(volume, mesh, base, normal, half_width, step)
+    elif mode == "ridge":
+        from surface_ridge import track_surface
+
+        mesh = track_surface(volume, mesh, base, normal, half_width, step)
+    elif mode != "profile":
+        raise ValueError("Unknown growth mode.")
     if not comparisons:
         return mesh
     # Independent profile matching gets the same normal, templates and search range.
@@ -191,7 +220,7 @@ def new_directory(destination):
             shutil.rmtree(staging)
 
 
-def write_tifxyz(destination, xyz, step, offset=(0, 0, 0)):
+def write_tifxyz(destination, xyz, step, offset=(0, 0, 0), *, review=None):
     """Publish a new mesh directory after all three coordinate images are complete."""
     dest = Path(destination)
     good = np.isfinite(xyz).all(axis=-1)
@@ -207,6 +236,8 @@ def write_tifxyz(destination, xyz, step, offset=(0, 0, 0)):
                 "scale": [1 / step, 1 / step],
                 "bbox": [xyz[good].min(axis=0).tolist(), xyz[good].max(axis=0).tolist()]}
         (mesh_dir / "meta.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+        if review is not None:
+            (mesh_dir / "review.html").write_text(review, encoding="utf-8")
 
 
 def load_crop(path, anchors, origin, width):
@@ -244,24 +275,55 @@ def load_crop(path, anchors, origin, width):
     return crop, origin + low
 
 
+def read_guide(path, collection=None):
+    """Read one ordered line from the compact format or a VC3D point export."""
+    guide = json.loads(path.read_text(encoding="utf-8-sig"))
+    if "point_collections" in guide:
+        groups = guide["point_collections"]
+        if collection is None and len(groups) != 1:
+            raise ValueError("Select one point collection with --collection INDEX (zero-based).")
+        index = 0 if collection is None else collection
+        if not 0 <= index < len(groups):
+            raise ValueError("The collection index is outside the VC3D export.")
+        guide = groups[index]
+    elif collection is not None:
+        raise ValueError("--collection requires a VC3D point collection export.")
+    anchors = np.asarray([p.get("xyz", p.get("position")) for p in guide["control_points"]], dtype=float)
+    if anchors.ndim != 2 or anchors.shape[1] != 3 or len(anchors) < 2 or not np.isfinite(anchors).all():
+        raise ValueError("The guide must contain at least two finite XYZ points.")
+    return anchors
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("volume", help="OME-Zarr path or public HTTP(S) URL, or a local ZYX NumPy crop")
-    parser.add_argument("guide", type=Path, help="JSON with ordered control_points[].xyz in native voxels")
+    parser.add_argument("guide", type=Path, help="VC3D point export or ordered control_points[].xyz in native voxels")
+    parser.add_argument("--collection", type=int, help="Zero-based VC3D collection index")
+    parser.add_argument("--review", action="store_true", help="Add an offline 3D inspection page for 8-bit CT")
+    parser.add_argument("--mode", choices=("profile", "center", "cautious", "ridge"), default="profile",
+                        help="Choose profile, center, cautious center or guide-conditioned ridge tracking")
     parser.add_argument("output", type=Path, help="New VC3D TIFXYZ directory")
     parser.add_argument("--origin", type=int, nargs=3, default=(0, 0, 0), metavar=("X", "Y", "Z"))
     parser.add_argument("--half-width", type=int, default=24, help="Voxels to grow on each side")
     parser.add_argument("--step", type=int, default=2, help="Nominal mesh spacing in voxels")
     args = parser.parse_args()
-    guide = json.loads(args.guide.read_text(encoding="utf-8"))
-    anchors = np.asarray([p["xyz"] for p in guide["control_points"]], dtype=float)
-    if anchors.ndim != 2 or anchors.shape[1] != 3 or len(anchors) < 2:
-        parser.error("The guide must contain at least two XYZ points.")
+    try:
+        anchors = read_guide(args.guide, args.collection)
+    except (KeyError, TypeError, ValueError) as error:
+        parser.error(str(error))
     if not 1 <= args.step <= args.half_width:
         parser.error("Choose a positive step no larger than the half-width.")
     volume, origin = load_crop(args.volume, anchors, np.asarray(args.origin), args.half_width)
-    mesh = grow(volume, anchors - origin, args.half_width, args.step)
-    write_tifxyz(args.output, mesh, args.step, origin)
+    review = None
+    if args.review:
+        from surface_review import inspection_case, review_html
+
+        case, mesh = inspection_case("Local patch", args.guide.name, volume, origin, anchors - origin,
+                                     args.half_width, args.step, args.mode)
+        review = review_html([case])
+    else:
+        mesh = grow(volume, anchors - origin, args.half_width, args.step, mode=args.mode)
+    write_tifxyz(args.output, mesh, args.step, origin, review=review)
     print(f"Saved {mesh.shape[0]} x {mesh.shape[1]} surface at {args.output}")
 
 

@@ -1,0 +1,7 @@
+# The sealed evaluation and exhibit verify these files byte for byte.
+*.py text eol=lf
+requirements-*.txt text eol=lf
+docs/*.json text eol=lf
+docs/*.txt text eol=lf
+*.npz binary
+*.woff2 binary

@@ -1,53 +1,86 @@
 # Four marks to a papyrus surface
 
-December 2026 Vesuvius Challenge Progress Prize
+December 2026 Vesuvius Challenge Progress Prize entry
 
-## Contribution
+Tracers need to see where an automatic surface follows the papyrus and where it jumps to a neighboring layer.
+Scroll Trace grows a candidate from four marks, links the mesh to the CT sections, and exports full-scan XYZ for VC3D.
 
-Scroll Trace grows a small patch of papyrus from four marks along a visible sheet in a CT scan.
-An annotator can start with an ordinary scan, mark one line, and open the resulting surface in VC3D to inspect it from the front and in cross-section.
-The tool runs on a CPU and needs no pretrained model, separate surface prediction, or normal-grid files.
-This gives an annotator a way to explore a patch even when a prediction volume is unavailable.
-The tool can read the neighborhood of the marks directly from a public scan URL.
+On the independent Scroll 1 panel of 831 traces and 569,337 eligible rays, Spatial v5 placed 541,283 points on the target sheet and 1,830 on other sheets.
+On identical rays, that is 11,286 more target hits and 3,073 fewer wrong-sheet contacts than Center v2.
+Compared with Context v4, v5 gained 8,623 target hits at the cost of 423 additional contacts.
 
-The demonstration uses the 2.4-micron scan of PHercParis4, volume `20260411134726`.
-Four marks produced a 49 by 49 mesh covering roughly 0.050 mm² in a previously mapped part of Scroll 1.
-VC3D imported the mesh and rendered three slices from the original scan.
-The same example can be rebuilt from 16 MiB of verified source chunks.
-Reading the live public volume through the general tool reproduced the same VC3D mesh byte for byte.
+## Verify a real example
 
-The quantitative test used five different regions of the EduceLab-Scrolls PHercParis4 data, with manual sheet labels reserved for scoring apart from four simulated clicks per trace.
-Across 244 seeded surfaces, 155,142 of 170,575 eligible points landed on the intended sheet (90.95%).
-Dense optical flow from the same marks reached 150,021 points (87.95%), and straight extension reached 140,049 (82.10%).
-The grower gained target hits in all five regions.
-It also landed on another labeled sheet 370 times versus 294 for optical flow.
-The evidence packet shows a case where it follows the sheet better and another where it drifts.
+Run the [two-command quick start](../README.md#try-spatial-v5-on-scroll-1) and open `private-preview/review.html`.
+Drag the lens over the folded layers of Scroll 1.
+Select **Play the trace** and watch the dashed amber line touch a neighboring sheet.
+White rings count those contacts.
+Spatial v5, in mint, makes one wrong-sheet contact on this example.
+Pause at section 15 and select **Inspect section** to see that mistake on the 3D surface.
+Use **Sheet labels** to check the raw scan underneath.
 
-We also ran the official VC3D GrowPatch tool with the public predicted papyrus masks on 32 of those patches.
-Across 20,369 locations covered by both meshes, four-mark growth reached the intended sheet at 89.75% and GrowPatch at 88.57%.
-GrowPatch had fewer contacts with another labeled sheet, 34 versus 85.
-Most of the gain over GrowPatch came from one region.
+Select **Failure** for the second example and replay it to see where v5 loses 26 target hits.
+Both examples come from the earlier development cube `10192_03024_02256`.
+The method uses the first cube by sorted origin in the 10192 band of the earlier 20, then takes the first v5 gain and the first v5 loss in target hits in benchmark guide order.
+The replay counts all sections in order.
+Selecting a labeled patch directly in the 3D inspector opens the first section with the largest change in the illustrated direction.
+The marks were simulated from labels, and the predictor received only the four marks and CT.
 
-The demonstrated use is short-range geometry for unwrapping.
-The evidence covers one scroll, and improvement in readable text or annotator time has yet to be measured.
-The four demonstration marks and the mesh are candidate annotations.
-The tool and evaluation were developed with AI assistance.
+| Development trace | Eligible rays | Center v2 hits / contacts | Spatial v5 hits / contacts |
+| --- | ---: | ---: | ---: |
+| Gain, guide 0 | 667 | 576 / 66 | 605 / 1 |
+| Failure, guide 2 | 687 | 674 / 1 | 648 / 0 |
 
-## Reproduce it
+These traces illustrate specific behavior in the viewer.
+The panel scores below use every eligible ray in the 13 frozen fresh cubes.
+
+## Independent results
+
+| Method | Target hits | Other-sheet contacts |
+| --- | ---: | ---: |
+| Center v2 | 529,997 (93.090%) | 4,903 (0.861%) |
+| Context v4 | 532,660 (93.558%) | 1,407 (0.247%) |
+| Spatial v5 | 541,283 (95.073%) | 1,830 (0.321%) |
+
+Our project goals were strictly above 94% target hits and below 0.71% wrong-sheet contacts on the same eligible rays.
+The pooled v5 result met both goals using unrounded counts, as did 9 of 13 cubes individually.
+The lowest accuracy was 51,758 / 58,612 (88.31%) in `10192_03792_03536`, which also had 525 contacts (0.896%).
+The highest contact rate was 450 / 39,578 (1.137%) in `10192_03792_02768`, with 36,416 target hits (92.01%).
+
+Every method received the same four simulated marks and the same normal rays.
+We excluded the seed row, used a 24-voxel half-width and 2-voxel grid step, and scored nearest voxels.
+Other nonzero sheet IDs count as contacts, and unlabeled points and blanks count as misses.
+The input hashes, model, decoder and scoring were frozen before the fresh labels were opened.
+The panel covers all 13 remaining disjoint cubes in the public inventory after excluding the 67 earlier boxes, all at Z = 10192.
+
+## Limits and earlier work
+
+The **Native patch** link on the overview opens a separate 2.4 µm scan example with the original four VC3D guide marks.
+Choose **Largest depth jump** to inspect sections 27 and 28.
+The largest change in depth is 35.51 voxels, and the 95th percentile is 8.03 voxels.
+The corresponding v4 values are 43.82 and 12.13 voxels.
+It is unlabeled geometry, and the benchmark covers one Z band on one scroll.
+Writing-face accuracy, readable ink, tracer time saved and independent adoption remain unmeasured.
+
+The [v5 protocol and exact regional counts](surface-spatial.md#results) include the earlier 20 and the former v4 test 16, both used for v5 validation.
+The [Center v2 protocol](surface-validation.md), [v3 independent miss on both goals](surface-ridge.md#results), and [v4 independent miss on accuracy](surface-context.md#results) remain available.
+
+## Reproduce the result
+
+Use the shipped CPU weights and the [locked procedure](surface-spatial.md) from the source archive.
 
 ```sh
-python -m pip install -r requirements-surface.txt
-python surface_example.py outputs/my-scroll1-patch
+python -m pip install -r requirements-spatial.txt
+python surface_spatial_benchmark.py fresh --output outputs/spatial-fresh.json
 ```
 
-Open `surface-check.png` in that folder to see the original CT beside three intersections through the mesh.
-The `scroll1-sheet` subfolder is the importable VC3D surface.
-The walkthrough documents input coordinates, data provenance, the five-region results, and the native comparison. [Method and reproduction](surface-growth.md) · [Machine-readable results](surface-results.json)
+The scoring command retrieves and verifies the pinned official inputs by default.
+The source and aggregate evidence packages omit scan imagery.
+Development and evaluation used AI assistance.
 
-The local organizer evidence packet includes the mesh, the grayscale renders, a native VC3D view, both the favorable and unfavorable held-out examples, and the per-surface counts.
-The separate source archive contains the scripts and aggregate results and fetches the scan from the original data host. [Vesuvius data terms](https://dl.ash2txt.org/LICENSE.txt)
+## Data and attribution
 
-## Submission status
-
-The December form requires a public URL for this version of the contribution, a submitter name and email, a team description, and the submitter's agreement to the prize terms.
-The submission deadline is December 31, 2026 at 11:59 p.m. Pacific. [December submission form](https://docs.google.com/forms/d/e/1FAIpQLSf79zOCx905RYLP0LnlKZpOrlQfCu1oI7hApFwiQAPDJSwiew/viewform) · [Progress Prize rules](https://scrollprize.org/prizes#progress-prizes)
+This work uses Scroll 1 (PHerc. Paris. 4) from EduceLab-Scrolls, © EduceLab / University of Kentucky, provided through the Vesuvius Challenge.
+The [scan data terms](https://dl.ash2txt.org/LICENSE.txt) apply to the downloaded data.
+See Parsons, S., Parker, C. S., Chapman, C., Hayashida, M., & Seales, W. B. (2023).
+[EduceLab-Scrolls: Verifiable Recovery of Text from Herculaneum Papyri using X-ray CT](https://doi.org/10.48550/arXiv.2304.02084).

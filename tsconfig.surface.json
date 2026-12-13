@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "outFile": "viewer/surface.js" },
+  "files": ["viewer/surface.ts"]
+}

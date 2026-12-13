@@ -1,6 +1,6 @@
 # Scroll Trace
 
-This local demo compares a CT-only ridge tracker with manual papyrus sheet IDs.
+This project grows local VC3D meshes from CT and compares the results with manual papyrus sheet IDs.
 A Python builder packages the data, HTML, CSS, and compiled TypeScript into one browser file.
 
 ## Commands
@@ -19,7 +19,12 @@ python crossing_audit.py calibrate --offline --output docs/flank-calibration.jso
 python crossing_audit.py holdout        # apply the frozen CT rule on I
 python inspect_crossing.py --offline    # render the H crossing and false alarm locally
 python -m pip install -r requirements-surface.txt  # optional surface tools and comparisons
+python -m pip install -r requirements-spatial.txt  # dependencies for the v5 viewer and tracer
+python surface_spatial_demo.py           # build the standalone exhibit and TIFXYZ in private-preview/
+python -m pip install -r requirements-ridge.txt  # guide-conditioned ridge tracing
 python surface_example.py outputs/my-scroll1-patch  # grow and inspect a real four-mark surface
+python surface_review.py outputs/surface-review  # produce a mesh, three depths and an offline inspection page
+python surface_validation.py --output outputs/validation.json --details outputs/details.json  # score 20 regions
 python surface_benchmark.py holdout --output outputs/surface-test.json  # evaluate five disjoint regions
 python diagnose_texture.py --offline    # compare equal-sized A/B fits with the optional training dependencies
 python -m unittest discover -s tests -v  # run unit and real-data checks after building
@@ -30,6 +35,9 @@ npm run check:viewer                    # type-check the viewer
 npm run build:viewer                    # refresh the JavaScript embedded by the builder
 npx playwright install chromium         # install the browser for the optional UI checks
 npm run test:viewer                     # exercise replay.html offline after rebuilding it
+npm run test:exhibit                    # verify the lens, playback, 3D link and all regional rates
+npm run test:spatial-demo               # check the v5 inspector and native mesh export
+npm run test:surface                    # check the generated outputs/surface-review/review.html offline
 ```
 
 ## Repo map
@@ -46,6 +54,14 @@ ridge_percentile.py  Regional percentile calibration on E/F and evaluation on G/
 crossing_audit.py    Per-edge H ranks, CT flank rule and fresh I evaluation
 inspect_crossing.py  Paired CT and sheet-label crops from the H audit
 surface_grow.py      Grow a TIFXYZ sheet from a local CT scan and a guide
+surface_center.py    Refine local centers and mask uncertain paths
+surface_ridge.py     Follow a guide-conditioned CT ridge across neighboring rays
+surface_ridge_train.py  Refit ridge candidate scoring on the original 15 regions
+surface_ridge_benchmark.py  Compare locked methods on the previous and fresh panels
+surface_spatial_demo.py  Build the private Spatial v5 demo and native VC3D mesh
+surface_exhibit.py   Verify the overview and test report and package the offline chapters
+surface_review.py    Create the wide patch, inspection page and CT plate
+surface_validation.py  Score the twenty-region panel and optional native subset
 surface_example.py   Rebuild the 2.4-micron Scroll 1 patch and CT views
 surface_benchmark.py  Fixed guide sampling, three CT references and manual-label scoring
 surface_native_benchmark.py  Compare the result with VC3D GrowPatch at the same locations
@@ -73,3 +89,11 @@ docs/             Method and data provenance
 - Before interpreting H's ranks or testing I, read [the flank experiment](docs/flank-validation.md).
 - Before using tracker results to assess mesh review, read [the mesh evidence assessment](docs/mesh-review-evidence.md).
 - Before changing the surface grower or evaluating a new region, read [the four-mark experiment](docs/surface-growth.md).
+- Before changing center refinement, review flags or the follow-up panel, read [the center protocol](docs/surface-validation.md).
+
+- Before changing ridge tracking or scoring new input cubes, read [the ridge protocol](docs/surface-ridge.md).
+
+- Before changing the context model, decoder or v4 split, read [the contextual tracing protocol](docs/surface-context.md).
+
+- Before changing the interactive demo, read [the chapter and sampling notes](docs/surface-spatial.md#inside-the-demo).
+- Before evaluating v5, read [the spatial tracing protocol](docs/surface-spatial.md) and verify its sealed-panel lock.

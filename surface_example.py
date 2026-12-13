@@ -128,17 +128,17 @@ def inspection(ct, mesh, flat, normal, folder):
     plate.save(folder / "surface-check.png")
 
 
-def make_example(out, cache, offline):
+def make_example(out, cache, offline, mode="profile"):
     if out.exists():
         raise FileExistsError(f"Choose a new output directory: {out}")
     ct, origin = load_scan(cache, offline)
-    mesh, flat, _, normal = grow(ct, GUIDE - origin, HALF_WIDTH, STEP, comparisons=True)
+    mesh, flat, _, normal = grow(ct, GUIDE - origin, HALF_WIDTH, STEP, comparisons=True, mode=mode)
     if not np.isfinite(mesh).all():
         raise ValueError("The example has missing scan support.")
     with new_directory(out) as result:
         write_tifxyz(result / "scroll1-sheet", mesh, STEP, origin)
         inspection(ct, mesh, flat, normal, result)
-        note = {"scroll": "PHercParis4", "volume": VOLUME_ID, "ct_url": VOLUME,
+        note = {"mode": mode, "scroll": "PHercParis4", "volume": VOLUME_ID, "ct_url": VOLUME,
                 "voxel_um": VOXEL_UM, "source": "VC3D local trace revision 27, marks 1 through 4",
                 "control_points": [{"xyz": row.tolist()} for row in GUIDE],
                 "shape": list(mesh.shape[:2]), "area_mm2": area(mesh),
@@ -153,8 +153,9 @@ def main():
     p.add_argument("--cache", type=Path, default=ROOT / ".scan-cache" / "paris4-native.zarr",
                    help="Level-0 Zarr root or an empty directory for the verified example chunks")
     p.add_argument("--offline", action="store_true")
+    p.add_argument("--mode", choices=("profile", "ridge"), default="profile")
     args = p.parse_args()
-    print(json.dumps(make_example(args.output, args.cache, args.offline), indent=2))
+    print(json.dumps(make_example(args.output, args.cache, args.offline, args.mode), indent=2))
 
 
 if __name__ == "__main__":

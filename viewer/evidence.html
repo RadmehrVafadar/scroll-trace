@@ -1,0 +1,37 @@
+<div class="ev-spread">
+  <article class="ev-story" aria-labelledby="ev-heading">
+    <div class="ev-eyebrow">Independent test / Scroll 1</div>
+    <h1 id="ev-heading"><span id="ev-delta"></span><span id="ev-caption"></span></h1>
+    <p id="ev-lead"></p>
+    <div class="ev-scope" id="ev-scope" aria-live="polite" aria-atomic="true"></div>
+    <table id="ev-table" aria-label="Rates for the selected region">
+      <thead><tr><th scope="col">Tracer</th><th scope="col">Accuracy</th><th scope="col">Wrong sheet</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p id="ev-tradeoff"></p>
+    <button type="button" id="ev-replay">
+      Replay the trace
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M4 12h16m-7-7 7 7-7 7" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </article>
+  <div class="ev-plot" role="group" aria-labelledby="ev-title">
+    <div class="ev-head">
+      <h2 id="ev-title"></h2>
+      <div class="ev-toggle" role="group" aria-label="Compare tracers by">
+        <button type="button" id="ev-contacts" aria-pressed="true">Wrong sheet</button>
+        <button type="button" id="ev-accuracy" aria-pressed="false">Accuracy</button>
+      </div>
+    </div>
+    <p id="ev-instructions"></p>
+    <div class="ev-grid ev-axis" aria-hidden="true">
+      <span>Region</span>
+      <span class="ev-scale"><span id="ev-min"></span><span id="ev-goal"></span><span id="ev-max"></span></span>
+      <span class="ev-key"><i class="ev-old"></i><span>Center </span>v2</span>
+      <span class="ev-key"><i class="ev-new"></i><span>Spatial </span>v5</span>
+    </div>
+    <div id="ev-rows" role="group" aria-label="Choose a region"></div>
+    <p class="ev-notes" id="ev-notes"></p>
+  </div>
+</div>

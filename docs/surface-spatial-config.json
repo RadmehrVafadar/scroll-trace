@@ -1,0 +1,12 @@
+{
+  "contact": 20,
+  "ensemble": 3,
+  "log_target": true,
+  "support_floor": 0,
+  "path_cost": 0,
+  "lateral": 0,
+  "prior_pull": 0,
+  "slope_hint": 0,
+  "adaptive": 0.9,
+  "repair": 6
+}

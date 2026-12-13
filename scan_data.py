@@ -78,6 +78,98 @@ HASHES = {
 }
 
 
+# Disjoint follow-up cubes in selection order. Six include a native reference mask.
+SURFACE_TEST = {
+    "00768_02408_03536": {
+        "volume": "1941787d04be20025d9ddfd68f2f1d81aa82fb43e24a1592a0e1d876c1d1af8f",
+        "mask": "44066072741760d2a7c633c9f22194bc2c613a25866a55dc775da419363fedd0",
+    },
+    "01024_02152_04304": {
+        "volume": "81fcd370dbc30f42907c11cefa66e271ab9d709a33481b810787508a9043fc19",
+        "mask": "12d060bbbda086841ae1d2857a338269131843db9ce51bb950c89d167ef5e0e6",
+    },
+    "01744_02512_03024": {
+        "volume": "56c64ea4c6447ea2f58d730d2ca9ceeb20389c752540aea6affe83e2d9e5f847",
+        "mask": "a771c70fd3fc901ba37620b73b4e341814d3eff69769813ef88025034651b34f",
+        "semantic": "04ad02f959b8f46fae1a8f8f54d0465a90faa076b317b141cb3b0840ff801f65",
+    },
+    "02000_02512_02256": {
+        "volume": "91853733dd8a9373ac3886cd3d59e4bcb26f2551291a73fee86e76ea598deae8",
+        "mask": "d9787f100cdca3471fb01991e09290a7a668df00261b6427d9ee60d5a198a2de",
+        "semantic": "d88a1e092f2b1ba93348d74d7d6664e13c2ea722a6c0b041b665254bb9b6a42e",
+    },
+    "07376_03024_04304": {
+        "volume": "c78cf9c928b9d0f6bd9bd53d108daf2173b74cbb8d3cdcd2c73ef8768cf98cc4",
+        "mask": "9b952f2c24549f7c369c4e5a0bbcf69bb3dda57009ea213fe64b9c92534f86be",
+        "semantic": "2a3c9f8679ce768bab28fc1a17e71459623787d0d5928bf92b64744c441a95d6",
+    },
+    "08400_04304_03024": {
+        "volume": "e6ca741b221a5e67fc90b1488f063b200a16fb245bf0c2dce4e09c22a7fcbc74",
+        "mask": "e05debd8c3c41a7b8ca0a59702ef216fdafdf80493620c8fb01eb270ea37924c",
+        "semantic": "6f68a18a276ade402e482db60ab0c32a89894c695a1792274b530ba30ee94635",
+    },
+    "09168_02768_02768": {
+        "volume": "84af7ecd9c9457c311f6a9da3cf936c5e0ce938874987df426549680bb760ff9",
+        "mask": "6e6cf0053d7c530e5b8315ad54fe27517757baa11009b2527bc5b626f41502a0",
+        "semantic": "496a332e1bd3cd021163d291dd55bc7929689ee25fce4d0e37a72418be3b2537",
+    },
+    "10192_03024_05072": {
+        "volume": "87a428c421aa94a70755a1d51980726d80a071d9fb62ad870eaa8300174c928f",
+        "mask": "ed6f573accac92af73aed6fec3dcfe5c29264b453505a580a107ef0ddb44a4f8",
+        "semantic": "6602d85f0abcfd596f672b2fb4ba14716529d5e60217c5ad7830d875a5b456eb",
+    },
+    "10448_04048_03280": {
+        "volume": "54bca7623107caa2028239df3c5f894f2d42a1a414641186ce224e1ccc487535",
+        "mask": "f97b03204c09c8a8daeebd5a7f9242d6ca864b28ce5e50924d0894d3e3e3d13a",
+    },
+    "10192_03024_03024": {
+        "volume": "787f6e1d5227e93366a9abe683ed31dfbaee0244bb1492dc03b7580bbd3b0203",
+        "mask": "a6c0e844aefd805befec6b04b7a297a62af4e56aac18ad2116ff4f3785028e93",
+    },
+    "10192_03792_02512": {
+        "volume": "785c13625081516f3dab9840e7ef5be470dc02768dc8a1bc2f9b411d8e82bb8d",
+        "mask": "fdf1740a5a34a2370a006c698b0b1672e9a68e2767501aab8774d359ed408f6a",
+    },
+    "10192_04048_04560": {
+        "volume": "83c8d00c00e565613f0d6d121d279db7f3ebda40c09e460a424ad704e17420cf",
+        "mask": "b36529b8c713d9af5ab4b4f4bda37d572667067b70a9880afdbfd614474c4aa5",
+    },
+    "10192_04560_03792": {
+        "volume": "8e08cc5330b1396f20aeef32dba2d17851843d5ddc547ee6f8bf7b34c11ec876",
+        "mask": "37f3ff09b7d09ed65d76de914e5b6c517d2aa2a52088489070cd176c732409eb",
+    },
+    "01744_02000_04816": {
+        "volume": "029609cbcaa5ebd67c0d3c996aa34b6088197f265c0ca0d933e03f537ab13d54",
+        "mask": "bfa65e966c2d5fab695a219dc18a5421a3d216ee0a5ed6908a04e649f79b2cf0",
+    },
+    "10192_04560_03024": {
+        "volume": "992b5644f64a7cb3b167803510aa957cfc540934acc73005c5ad4ee01a16cf4f",
+        "mask": "e55dd31fe55f02c19bc38ed5bd8e0c18ec3cd9a20cbddb741cce9d2f2cff93e2",
+    },
+    "01744_02512_04560": {
+        "volume": "40293c9826003c8520c08b161d9179e987f387b91db1aa1875b6f57489af7fcc",
+        "mask": "5f2d2282649bdf354e470707e78d5fcd81269ee65f837f7f7c2d0efe7dd11642",
+    },
+    "10192_03024_02256": {
+        "volume": "236e68aa99d3baffd2e9a103c7c39d9340c4ac4a9fe008929f8892210ba73932",
+        "mask": "1f28416008f4e8293271b25da19689bdfc7498105cd7a658f3bd368384cc30c0",
+    },
+    "10192_03280_03536": {
+        "volume": "a19ca75b77bd50788ecb3f9fb801cd24e8ebba7761c887ed4bce393d1f3a43f3",
+        "mask": "7a566d66fcccec31ef6b5604f1613d8a7bb78727138bbb6d36cea187a7dfade3",
+    },
+    "10192_03792_05072": {
+        "volume": "77dcd9f31ff405616440cf0a548c3b7ad5f2f9caaff46c7b90735bde65edc560",
+        "mask": "3478b8f1ed4e9584268b2c9c474b0e449a896a5f4f5326880f377935777d27da",
+    },
+    "01744_02512_05072": {
+        "volume": "b697c614069e3a89c8d524d8b61b31500436fb09124ae93585311e02d5410201",
+        "mask": "c2618a1624a337a9acba693a8faaf4dd4435eaeb8c4272394c4b2a5b1905b422",
+    },
+}
+HASHES.update(SURFACE_TEST)
+
+
 def cube_bytes(cache: Path, kind: str, offline: bool, cube: str = CUBE) -> bytes:
     name = f"{cube}_{kind}.nrrd"
     path = cache / name
@@ -115,7 +207,7 @@ def atomic_write(path: Path, content: bytes) -> None:
 
 
 def unpack_nrrd(raw: bytes, kind: str) -> bytes:
-    header, compressed = raw.split(b"\n\n", 1)
+    header, payload = raw.split(b"\n\n", 1)
     fields = dict(
         line.split(": ", 1)
         for line in header.decode("ascii").splitlines()
@@ -129,11 +221,11 @@ def unpack_nrrd(raw: bytes, kind: str) -> bytes:
     if (
         fields.get("sizes") != f"{SIZE} {SIZE} {SIZE}"
         or voxel_type not in allowed
-        or fields.get("encoding") != "gzip"
+        or fields.get("encoding") not in ("gzip", "raw")
         or (unit == 2 and fields.get("endian") != "little")
     ):
         raise ValueError("Unexpected source NRRD layout.")
-    voxels = gzip.decompress(compressed)
+    voxels = gzip.decompress(payload) if fields["encoding"] == "gzip" else payload
     if len(voxels) != SIZE**3 * unit:
         raise ValueError("Incomplete NRRD voxel payload.")
     # The tracker and its fitted texture model operate on the full uint8 scale.

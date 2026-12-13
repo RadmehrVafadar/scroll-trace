@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {"outFile": "viewer/exhibit.js"},
+  "files": ["viewer/exhibit.ts", "viewer/cover.ts", "viewer/film.ts", "viewer/evidence.ts", "viewer/exhibit-start.ts"]
+}

@@ -1,0 +1,70 @@
+<div class="film-body">
+  <div class="film-heading">
+    <h1>Two tracers, <em>one sheet</em></h1>
+    <div class="film-switch" role="group" aria-label="Development example">
+      <button type="button" id="film-gain" aria-pressed="true">Gain</button>
+      <button type="button" id="film-loss" aria-pressed="false">Failure</button>
+    </div>
+  </div>
+  <div class="film-grid">
+    <div class="film-stage">
+      <div class="film-frame">
+        <canvas id="film-ct" aria-label="Papyrus CT cross-section with both measured traces"></canvas>
+        <div class="film-plate">
+          <span>Section <b id="film-position"></b></span>
+          <button type="button" id="film-overlay" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 9-5 9 5-9 5Zm0 5 9 5 9-5M3 17l9 5 9-5"/></svg>
+            Sheet labels
+          </button>
+        </div>
+        <div class="film-scale"><i id="film-rule"></i>100 µm</div>
+        <div class="film-key" id="film-key"><span>Target</span><span>Other sheets</span></div>
+      </div>
+      <div class="film-controls">
+        <button type="button" id="film-play" aria-label="Play trace" aria-keyshortcuts="Space">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path data-mode="play" d="M6 3v18l15-9Z"/>
+            <path data-mode="pause" d="M5 4h5v16H5Zm9 0h5v16h-5Z"/>
+            <path data-mode="restart" d="M4 10a8 8 0 1 1 .6 6M4 4v6h6"/>
+          </svg>
+        </button>
+        <div class="film-timeline">
+          <div id="film-bars" aria-hidden="true"></div>
+          <input id="film-scrub" type="range" min="1" step="1" value="1" aria-label="Replay section" aria-describedby="film-bar-label">
+        </div>
+        <div class="film-steps">
+          <button type="button" id="film-prev" aria-label="Previous replay section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+          <button type="button" id="film-next" aria-label="Next replay section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="film-caption">
+        <span><i class="film-ring"></i>Wrong sheet</span>
+        <span id="film-bar-label">Bars show contacts per section</span>
+      </div>
+    </div>
+    <div class="film-note">
+      <div class="film-narration" aria-live="polite" aria-atomic="true">
+        <div class="film-kicker" id="film-guide"></div>
+        <h2 id="film-chapter"></h2>
+        <p id="film-copy"></p>
+      </div>
+      <table aria-label="Cumulative trace comparison">
+        <caption id="film-count"></caption>
+        <thead>
+          <tr><th scope="col">Trace</th><th scope="col">On target</th><th scope="col">Wrong sheet</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row"><i class="film-amber"></i>Center v2</th><td id="film-center-hits"></td><td id="film-center-wrong"></td></tr>
+          <tr><th scope="row"><i class="film-green"></i>Spatial v5</th><td id="film-spatial-hits"></td><td id="film-spatial-wrong"></td></tr>
+        </tbody>
+      </table>
+      <div class="film-links">
+        <button type="button" id="film-lab">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5m-9 5v10"/></svg>
+          Inspect section
+        </button>
+        <button type="button" id="film-results">Full results<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </div>
+</div>

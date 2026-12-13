@@ -9,6 +9,7 @@ from pathlib import Path
 import numpy as np
 
 from scan_data import CUBE, ROOT, SIZE, atomic_write, cube_bytes, unpack_nrrd
+from surface_center import advect
 from surface_grow import grow, sample
 
 DEVELOPMENT = (CUBE, "07376_03024_04048", "10192_03792_03792")
@@ -66,47 +67,33 @@ def labels_at(mask, xyz):
 
 
 def optical_flow(ct, base, normal):
-    """Advect the same seed with OpenCV's dense Farnebäck optical flow."""
-    import cv2
-
-    pad = WIDTH + 10
-    depths = np.arange(-pad, pad + 1)
+    depths = np.arange(-WIDTH - 10, WIDTH + 11)
     slab = sample(ct, base[:, :, None, :] + depths[None, None, :, None] * normal)
-    cols = (base.shape[1] - 1) * STEP + 1
-    sections = [cv2.resize(np.nan_to_num(row.T).astype(np.uint8),
-                           (cols, len(depths)), interpolation=cv2.INTER_LINEAR) for row in slab]
-    middle = len(base) // 2
-    x = np.linspace(0, cols - 1, base.shape[1], dtype=np.float32)
-    heights = np.zeros(base.shape[:2], dtype=np.float32)
-    for direction in (-1, 1):
-        for row in range(middle + direction, len(base) if direction > 0 else -1, direction):
-            last = row - direction
-            flow = cv2.calcOpticalFlowFarneback(sections[last], sections[row], None,
-                                                 0.5, 3, 15, 3, 5, 1.2, 0)
-            motion = cv2.remap(flow, x[None, :], (heights[last] + pad)[None, :],
-                               cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)[0]
-            moved = x + motion[:, 0]
-            order = np.argsort(moved, kind="stable")
-            heights[row] = np.clip(np.interp(x, moved[order], (heights[last] + motion[:, 1])[order]),
-                                   -WIDTH, WIDTH)
-    return base + heights[:, :, None] * normal
+    return base + advect(slab, WIDTH, STEP)[..., None] * normal
 
 
-def scores(labels, sheet, base, normal, meshes):
+def eligible_rays(labels, sheet, base, normal, seed_radius=0):
     distances = np.arange(-WIDTH, WIDTH + 1)
     rays = base[:, :, None, :] + distances[None, None, :, None] * normal
     available = (labels_at(labels, rays) == sheet).any(axis=-1)
-    available[len(base) // 2] = False
+    mid = len(base) // 2
+    available[mid - seed_radius:mid + seed_radius + 1] = False
+    return available
+
+
+def counts(found, sheet):
+    return {"target": int(np.count_nonzero(found == sheet)),
+            "other_sheet": int(np.count_nonzero((found > 0) & (found != sheet))),
+            "unlabeled": int(np.count_nonzero(found == 0)),
+            "outside": int(np.count_nonzero(found < 0))}
+
+
+def scores(labels, sheet, base, normal, meshes):
+    available = eligible_rays(labels, sheet, base, normal)
     result = {"attempted": int((len(base) - 1) * base.shape[1]),
               "eligible": int(available.sum())}
     for name, mesh in zip(METHODS, meshes):
-        found = labels_at(labels, mesh)[available]
-        result[name] = {
-            "target": int(np.count_nonzero(found == sheet)),
-            "other_sheet": int(np.count_nonzero((found > 0) & (found != sheet))),
-            "unlabeled": int(np.count_nonzero(found == 0)),
-            "outside": int(np.count_nonzero(found < 0)),
-        }
+        result[name] = counts(labels_at(labels, mesh)[available], sheet)
     return result
 
 

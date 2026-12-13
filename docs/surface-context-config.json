@@ -1,0 +1,11 @@
+{
+  "contact": 19,
+  "affinity": 0,
+  "across": 0.7,
+  "subpixel": true,
+  "depth_smoothing": 0.65,
+  "reflect": true,
+  "log_target": false,
+  "link_support": 0,
+  "jump_limit": 0
+}

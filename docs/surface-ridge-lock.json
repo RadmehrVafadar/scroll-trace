@@ -1,0 +1,54 @@
+{
+  "frozen_utc": "2026-12-13T01:26:08+00:00",
+  "base_commit": "eb943b01deba3a4ce21bf44dffc087611178c60f",
+  "v2_tree": "ab51ad2c9ebdac2e75bdf24bb081dd6ca6a1c5c3",
+  "training_regions": [
+    "01744_02256_04048",
+    "07376_03024_04048",
+    "10192_03792_03792",
+    "00064_02664_04304",
+    "08400_04304_03280",
+    "00768_02152_03536",
+    "09168_02512_02768",
+    "02256_02000_02000",
+    "01024_02152_04048",
+    "02000_02000_02000",
+    "00000_02408_04560",
+    "02256_02512_04816",
+    "07632_03024_04304",
+    "08656_04304_04048",
+    "10448_02512_02256"
+  ],
+  "method": {
+    "name": "ridge",
+    "contact_cost": 7,
+    "smoothing_grid_cells": 0.55
+  },
+  "protocol": {
+    "half_width_voxels": 24,
+    "step_voxels": 2,
+    "seed_rows_excluded": 1
+  },
+  "runtime": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "lightgbm": "4.6.0",
+    "opencv-python-headless": "4.14.0.94",
+    "Pillow": "13.0.0"
+  },
+  "files": {
+    "docs/surface-ridge-inputs.json": "a0522bf8a5fddf08652d1e6986c2da9a9cafd452c043d00770b7d7a5c1f29ffb",
+    "docs/surface-ridge-model.txt": "680c5f6cc75db5d38ce537112f39def44d2f17f766a2dc83d1788ccfc3c4cf94",
+    "requirements-ridge.txt": "6059674fee903b1613a3f484976f9f42e950ddedb86d77c376a6b1bc1642fa18",
+    "requirements-surface.txt": "75efc57e14c151a38a1e0c7aa3949feb21858ad58692a219765326a5d558ffdc",
+    "scan_data.py": "4b9942f294a6b62582c575a306f31291ad2fa202ad1a55078540a29d07e75966",
+    "surface_benchmark.py": "b4b2784d961729b3bda1bb4f74591db1630d85cf1a77e1ae08e4f48ebbb0b784",
+    "surface_center.py": "d7f6bec747f6c2cd22b2a5e876bc1183f3ac59205ac93e0bf31c9256c35f92aa",
+    "surface_grow.py": "b4a8cdd55445ce72ed06d1d2b3d89bddfa27d9a74596f6906ae52f6e46027e19",
+    "surface_ridge.py": "178207162e5eccaaabfcd6c78e9b7124b456be4b657269f32467b079c2038d03",
+    "surface_ridge_benchmark.py": "b0c2e1c8fc5e2df21e03057baab3f6c0a0da29c9c86b30104dc55e1f7472609b",
+    "surface_ridge_train.py": "8aaeb8b1fb619cfaf014c3017e846e667e955a354c8976f26dd088d6b136cf9d",
+    "surface_validation.py": "75291d72ceeeef2328c246fad0ddd8c4dbbf97fb78cdf7a688296af60b78055f"
+  }
+}

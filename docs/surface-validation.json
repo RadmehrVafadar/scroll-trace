@@ -1,0 +1,1615 @@
+{
+  "half_width_voxels": 24,
+  "step_voxels": 2,
+  "ct": {
+    "overall": {
+      "charts": 1248,
+      "attempted": 867024,
+      "eligible": 847067,
+      "methods": {
+        "profile": {
+          "target": 740282,
+          "other_sheet": 6010,
+          "unlabeled": 100775,
+          "outside": 0,
+          "charts_touching_other": 243,
+          "charts_above_profile": 0,
+          "charts_below_profile": 0
+        },
+        "flow": {
+          "target": 717742,
+          "other_sheet": 5145,
+          "unlabeled": 124180,
+          "outside": 0,
+          "charts_touching_other": 211,
+          "charts_above_profile": 293,
+          "charts_below_profile": 822
+        },
+        "center": {
+          "target": 796548,
+          "other_sheet": 14354,
+          "unlabeled": 36165,
+          "outside": 0,
+          "charts_touching_other": 353,
+          "charts_above_profile": 1021,
+          "charts_below_profile": 79
+        },
+        "cautious": {
+          "target": 737653,
+          "other_sheet": 7023,
+          "unlabeled": 19891,
+          "outside": 82500,
+          "charts_touching_other": 283,
+          "charts_above_profile": 641,
+          "charts_below_profile": 455
+        }
+      }
+    },
+    "regions": {
+      "00768_02408_03536": {
+        "charts": 43,
+        "attempted": 29352,
+        "eligible": 28907,
+        "methods": {
+          "profile": {
+            "target": 27353,
+            "other_sheet": 17,
+            "unlabeled": 1537,
+            "outside": 0,
+            "charts_touching_other": 2,
+            "charts_above_profile": 0,
+            "charts_below_profile": 0
+          },
+          "flow": {
+            "target": 27052,
+            "other_sheet": 2,
+            "unlabeled": 1853,
+            "outside": 0,
+            "charts_touching_other": 1,
+            "charts_above_profile": 9,
+            "charts_below_profile": 21
+          },
+          "center": {
+            "target": 28316,
+            "other_sheet": 26,
+            "unlabeled": 565,
+            "outside": 0,
+            "charts_touching_other": 2,
+            "charts_above_profile": 28,
+            "charts_below_profile": 1
+          },
+          "cautious": {
+            "target": 25968,
+            "other_sheet": 8,
+            "unlabeled": 256,
+            "outside": 2675,
+            "charts_touching_other": 1,
+            "charts_above_profile": 5,
+            "charts_below_profile": 25
+          }
+        }
+      },
+      "01024_02152_04304": {
+        "charts": 55,
+        "attempted": 37104,
+        "eligible": 36857,
+        "methods": {
+          "profile": {
+            "target": 34911,
+            "other_sheet": 36,
+            "unlabeled": 1910,
+            "outside": 0,
+            "charts_touching_other": 2,
+            "charts_above_profile": 0,
+            "charts_below_profile": 0
+          },
+          "flow": {
+            "target": 35144,
+            "other_sheet": 63,
+            "unlabeled": 1650,
+            "outside": 0,
+            "charts_touching_other": 4,
+            "charts_above_profile": 22,
+            "charts_below_profile": 5
+          },
+          "center": {
+            "target": 36017,
+            "other_sheet": 91,
+            "unlabeled": 749,
+            "outside": 0,
+            "charts_touching_other": 6,
+            "charts_above_profile": 22,
+            "charts_below_profile": 8
+          },
+          "cautious": {
+            "target": 33850,
+            "other_sheet": 64,
+            "unlabeled": 534,
+            "outside": 2409,
+            "charts_touching_other": 3,
+            "charts_above_profile": 8,
+            "charts_below_profile": 24
+          }
+        }
+      },
+      "01744_02512_03024": {
+        "charts": 70,
+        "attempted": 47112,
+        "eligible": 44194,
+        "methods": {
+          "profile": {
+            "target": 38123,
+            "other_sheet": 912,
+            "unlabeled": 5159,
+            "outside": 0,
+            "charts_touching_other": 20,
+            "charts_above_profile": 0,
+            "charts_below_profile": 0
+          },
+          "flow": {
+            "target": 37024,
+            "other_sheet": 889,
+            "unlabeled": 6281,
+            "outside": 0,
+            "charts_touching_other": 17,
+            "charts_above_profile": 18,
+            "charts_below_profile": 46
+          },
+          "center": {
+            "target": 40597,
+            "other_sheet": 1810,
+            "unlabeled": 1787,
+            "outside": 0,
+            "charts_touching_other": 32,
+            "charts_above_profile": 59,
+            "charts_below_profile": 4
+          },
+          "cautious": {
+            "target": 38205,
+            "other_sheet": 538,
+            "unlabeled": 737,
+            "outside": 4714,
+            "charts_touching_other": 26,
+            "charts_above_profile": 37,
+            "charts_below_profile": 25
+          }
+        }
+      },
+      "02000_02512_02256": {
+        "charts": 61,
+        "attempted": 41808,
+        "eligible": 40053,
+        "methods": {
+          "profile": {
+            "target": 35784,
+            "other_sheet": 99,
+            "unlabeled": 4170,
+            "outside": 0,
+            "charts_touching_other": 7,
+            "charts_above_profile": 0,
+            "charts_below_profile": 0
+          },
+          "flow": {
+            "target": 34742,
+            "other_sheet": 111,
+            "unlabeled": 5200,
+            "outside": 0,
+            "charts_touching_other": 7,
+            "charts_above_profile": 13,
+            "charts_below_profile": 45
+          },
+          "center": {
+            "target": 37937,
+            "other_sheet": 244,
+            "unlabeled": 1872,
+            "outside": 0,
+            "charts_touching_other": 13,
+            "charts_above_profile": 54,
+            "charts_below_profile": 1
+          },
+          "cautious": {
+            "target": 35631,
+            "other_sheet": 140,
+            "unlabeled": 865,
+            "outside": 3417,
+            "charts_touching_other": 10,
+            "charts_above_profile": 37,
+            "charts_below_profile": 18
+          }
+        }
+      },
+      "07376_03024_04304": {
+        "charts": 47,
+        "attempted": 33480,
+        "eligible": 33365,
+        "methods": {
+          "profile": {
+            "target": 31658,
+            "other_sheet": 49,
+            "unlabeled": 1658,
+            "outside": 0,
+            "charts_touching_other": 5,
+            "charts_above_profile": 0,
+            "charts_below_profile": 0
+          },
+          "flow": {
+            "target": 30918,
+            "other_sheet": 45,
+            "unlabeled": 2402,
+            "outside": 0,
+            "charts_touching_other": 5,
+            "charts_above_profile": 10,
+            "charts_below_profile": 31
+          },
+          "center": {
+            "target": 32816,
+            "other_sheet": 242,
+            "unlabeled": 307,
+            "outside": 0,
+            "charts_touching_other": 7,
+            "charts_above_profile": 33,
+            "charts_below_profile": 3
+          },
+          "cautious": {
+            "target": 31633,
+            "other_sheet": 202,
+            "unlabeled": 251,
+            "outside": 1279,
+            "charts_touching_other": 7,
+            "charts_above_profile": 22,
+            "charts_below_profile": 15
+          }
+        }
+      },
+      "08400_04304_03024": {
+        "charts": 66,
+        "attempted": 48384,
+        "eligible": 47773,
+        "methods": {
+          "profile": {
+            "target": 43678,
+            "other_sheet": 162,
+            "unlabeled": 3933,
+            "outside": 0,
+            "charts_touching_other": 12,
+            "charts_above_profile": 0,
+            "charts_below_profile": 0
+          },
+          "flow": {
+            "target": 41862,
+            "other_sheet": 135,
+            "unlabeled": 5776,
+            "outside": 0,
+            "charts_touching_other": 9,
+            "charts_above_profile": 11,
+            "charts_below_profile": 47
+          },
+          "center": {
+            "target": 45567,
+            "other_sheet": 390,
+            "unlabeled": 1816,
+            "outside": 0,
+            "charts_touching_other": 19,
+            "charts_above_profile": 55,
+            "charts_below_profile": 4
+          },
+          "cautious": {
+            "target": 43157,
+            "other_sheet": 163,
+            "unlabeled": 1157,
+            "outside": 3296,
+            "charts_touching_other": 16,
+            "charts_above_profile": 30,
+            "charts_below_profile": 28
+          }
+        }
+      },
+      "09168_02768_02768": {
+        "charts": 79,
+        "attempted": 55488,
+        "eligible": 55031,
+        "methods": {
+          "profile": {
+            "target": 48640,
+            "other_sheet": 348,
+            "unlabeled": 6043,
+            "outside": 0,
+            "charts_touching_other": 17,
+            "charts_above_profile": 0,
+            "charts_below_profile": 0
+          },
+          "flow": {
+            "target": 46458,
+            "other_sheet": 264,
+            "unlabeled": 8309,
+            "outside": 0,
+            "charts_touching_other": 14,
+            "charts_above_profile": 12,
+            "charts_below_profile": 62
+          },
+          "center": {
+            "target": 52513,
+            "other_sheet": 843,
+            "unlabeled": 1675,
+            "outside": 0,
+            "charts_touching_other": 27,
+            "charts_above_profile": 70,
+            "charts_below_profile": 6
+          },
+          "cautious": {
+            "target": 48783,
+            "other_sheet": 259,
+            "unlabeled": 887,
+            "outside": 5102,
+            "charts_touching_other": 21,
+            "charts_above_profile": 48,
+            "charts_below_profile": 28
+          }
+        }
+      },
+      "10192_03024_05072": {
+        "charts": 43,
+        "attempted": 30384,
+        "eligible": 30225,
+        "methods": {
+          "profile": {
+            "target": 28277,
+            "other_sheet": 50,
+            "unlabeled": 1898,
+            "outside": 0,
+            "charts_touching_other": 3,
+            "charts_above_profile": 0,
+            "charts_below_profile": 0
+          },
+          "flow": {
+            "target": 27649,
+            "other_sheet": 24,
+            "unlabeled": 2552,
+            "outside": 0,
+            "charts_touching_other": 2,
+            "charts_above_profile": 8,
+            "charts_below_profile": 21
+          },
+          "center": {
+            "target": 29574,
+            "other_sheet": 105,
+            "unlabeled": 546,
+            "outside": 0,
+            "charts_touching_other": 7,
+            "charts_above_profile": 25,
+            "charts_below_profile": 2
+          },
+          "cautious": {
+            "target": 28605,
+            "other_sheet": 83,
+            "unlabeled": 369,
+            "outside": 1168,
+            "charts_touching_other": 4,
+            "charts_above_profile": 18,
+            "charts_below_profile": 9
+          }
+        }
+      },
+      "10448_04048_03280": {
+        "charts": 64,
+        "attempted": 45456,
+        "eligible": 45089,
+        "methods": {
+          "profile": {
+            "target": 39396,
+            "other_sheet": 187,
+            "unlabeled": 5506,
+            "outside": 0,
+            "charts_touching_other": 11,
+            "charts_above_profile": 0,
+            "charts_below_profile": 0
+          },
+          "flow": {
+            "target": 37711,
+            "other_sheet": 197,
+            "unlabeled": 7181,
+            "outside": 0,
+            "charts_touching_other": 9,
+            "charts_above_profile": 16,
+            "charts_below_profile": 46
+          },
+          "center": {
+            "target": 42851,
+            "other_sheet": 467,
+            "unlabeled": 1771,
+            "outside": 0,
+            "charts_touching_other": 13,
+            "charts_above_profile": 56,
+            "charts_below_profile": 4
+          },
+          "cautious": {
+            "target": 38982,
+            "other_sheet": 142,
+            "unlabeled": 966,
+            "outside": 4999,
+            "charts_touching_other": 11,
+            "charts_above_profile": 28,
+            "charts_below_profile": 30
+          }
+        }
+      },
+      "10192_03024_03024": {
+        "charts": 76,
+        "attempted": 51576,
+        "eligible": 50059,
+        "methods": {
+          "profile": {
+            "target": 39797,
+            "other_sheet": 163,
+            "unlabeled": 10099,
+            "outside": 0,
+            "charts_touching_other": 7,
+            "charts_above_profile": 0,
+            "charts_below_profile": 0
+          },
+          "flow": {
+            "target": 37778,
+            "other_sheet": 83,
+            "unlabeled": 12198,
+            "outside": 0,
+            "charts_touching_other": 7,
+            "charts_above_profile": 20,
+            "charts_below_profile": 56
+          },
+          "center": {
+            "target": 45770,
+            "other_sheet": 629,
+            "unlabeled": 3660,
+            "outside": 0,
+            "charts_touching_other": 12,
+            "charts_above_profile": 76,
+            "charts_below_profile": 0
+          },
+          "cautious": {
+            "target": 40444,
+            "other_sheet": 190,
+            "unlabeled": 1799,
+            "outside": 7626,
+            "charts_touching_other": 5,
+            "charts_above_profile": 53,
+            "charts_below_profile": 22
+          }
+        }
+      },
+      "10192_03792_02512": {
+        "charts": 84,
+        "attempted": 58392,
+        "eligible": 55578,
+        "methods": {
+          "profile": {
+            "target": 43329,
+            "other_sheet": 1051,
+            "unlabeled": 11198,
+            "outside": 0,
+            "charts_touching_other": 28,
+            "charts_above_profile": 0,
+            "charts_below_profile": 0
+          },
+          "flow": {
+            "target": 40793,
+            "other_sheet": 972,
+            "unlabeled": 13813,
+            "outside": 0,
+            "charts_touching_other": 20,
+            "charts_above_profile": 17,
+            "charts_below_profile": 65
+          },
+          "center": {
+            "target": 49225,
+            "other_sheet": 1818,
+            "unlabeled": 4535,
+            "outside": 0,
+            "charts_touching_other": 39,
+            "charts_above_profile": 81,
+            "charts_below_profile": 0
+          },
+          "cautious": {
+            "target": 44369,
+            "other_sheet": 1031,
+            "unlabeled": 2632,
+            "outside": 7546,
+            "charts_touching_other": 30,
+            "charts_above_profile": 58,
+            "charts_below_profile": 22
+          }
+        }
+      },
+      "10192_04048_04560": {
+        "charts": 17,
+        "attempted": 12216,
+        "eligible": 12202,
+        "methods": {
+          "profile": {
+            "target": 11356,
+            "other_sheet": 0,
+            "unlabeled": 846,
+            "outside": 0,
+            "charts_touching_other": 0,
+            "charts_above_profile": 0,
+            "charts_below_profile": 0
+          },
+          "flow": {
+            "target": 11113,
+            "other_sheet": 0,
+            "unlabeled": 1089,
+            "outside": 0,
+            "charts_touching_other": 0,
+            "charts_above_profile": 3,
+            "charts_below_profile": 10
+          },
+          "center": {
+            "target": 11885,
+            "other_sheet": 0,
+            "unlabeled": 317,
+            "outside": 0,
+            "charts_touching_other": 0,
+            "charts_above_profile": 14,
+            "charts_below_profile": 0
+          },
+          "cautious": {
+            "target": 11355,
+            "other_sheet": 0,
+            "unlabeled": 243,
+            "outside": 604,
+            "charts_touching_other": 0,
+            "charts_above_profile": 9,
+            "charts_below_profile": 4
+          }
+        }
+      },
+      "10192_04560_03792": {
+        "charts": 71,
+        "attempted": 50688,
+        "eligible": 49820,
+        "methods": {
+          "profile": {
+            "target": 39732,
+            "other_sheet": 730,
+            "unlabeled": 9358,
+            "outside": 0,
+            "charts_touching_other": 22,
+            "charts_above_profile": 0,
+            "charts_below_profile": 0
+          },
+          "flow": {
+            "target": 37800,
+            "other_sheet": 608,
+            "unlabeled": 11412,
+            "outside": 0,
+            "charts_touching_other": 19,
+            "charts_above_profile": 11,
+            "charts_below_profile": 58
+          },
+          "center": {
+            "target": 44313,
+            "other_sheet": 1541,
+            "unlabeled": 3966,
+            "outside": 0,
+            "charts_touching_other": 30,
+            "charts_above_profile": 66,
+            "charts_below_profile": 0
+          },
+          "cautious": {
+            "target": 40598,
+            "other_sheet": 998,
+            "unlabeled": 2375,
+            "outside": 5849,
+            "charts_touching_other": 26,
+            "charts_above_profile": 45,
+            "charts_below_profile": 20
+          }
+        }
+      },
+      "01744_02000_04816": {
+        "charts": 58,
+        "attempted": 41640,
+        "eligible": 40829,
+        "methods": {
+          "profile": {
+            "target": 37633,
+            "other_sheet": 390,
+            "unlabeled": 2806,
+            "outside": 0,
+            "charts_touching_other": 16,
+            "charts_above_profile": 0,
+            "charts_below_profile": 0
+          },
+          "flow": {
+            "target": 37116,
+            "other_sheet": 287,
+            "unlabeled": 3426,
+            "outside": 0,
+            "charts_touching_other": 15,
+            "charts_above_profile": 15,
+            "charts_below_profile": 32
+          },
+          "center": {
+            "target": 38887,
+            "other_sheet": 741,
+            "unlabeled": 1201,
+            "outside": 0,
+            "charts_touching_other": 18,
+            "charts_above_profile": 38,
+            "charts_below_profile": 9
+          },
+          "cautious": {
+            "target": 35945,
+            "other_sheet": 128,
+            "unlabeled": 458,
+            "outside": 4298,
+            "charts_touching_other": 12,
+            "charts_above_profile": 10,
+            "charts_below_profile": 38
+          }
+        }
+      },
+      "10192_04560_03024": {
+        "charts": 60,
+        "attempted": 40992,
+        "eligible": 40602,
+        "methods": {
+          "profile": {
+            "target": 34711,
+            "other_sheet": 160,
+            "unlabeled": 5731,
+            "outside": 0,
+            "charts_touching_other": 9,
+            "charts_above_profile": 0,
+            "charts_below_profile": 0
+          },
+          "flow": {
+            "target": 33553,
+            "other_sheet": 31,
+            "unlabeled": 7018,
+            "outside": 0,
+            "charts_touching_other": 5,
+            "charts_above_profile": 19,
+            "charts_below_profile": 40
+          },
+          "center": {
+            "target": 39241,
+            "other_sheet": 303,
+            "unlabeled": 1058,
+            "outside": 0,
+            "charts_touching_other": 12,
+            "charts_above_profile": 56,
+            "charts_below_profile": 3
+          },
+          "cautious": {
+            "target": 34467,
+            "other_sheet": 202,
+            "unlabeled": 504,
+            "outside": 5429,
+            "charts_touching_other": 10,
+            "charts_above_profile": 34,
+            "charts_below_profile": 24
+          }
+        }
+      },
+      "01744_02512_04560": {
+        "charts": 68,
+        "attempted": 46368,
+        "eligible": 44469,
+        "methods": {
+          "profile": {
+            "target": 38738,
+            "other_sheet": 279,
+            "unlabeled": 5452,
+            "outside": 0,
+            "charts_touching_other": 14,
+            "charts_above_profile": 0,
+            "charts_below_profile": 0
+          },
+          "flow": {
+            "target": 38477,
+            "other_sheet": 236,
+            "unlabeled": 5756,
+            "outside": 0,
+            "charts_touching_other": 10,
+            "charts_above_profile": 23,
+            "charts_below_profile": 42
+          },
+          "center": {
+            "target": 42161,
+            "other_sheet": 698,
+            "unlabeled": 1610,
+            "outside": 0,
+            "charts_touching_other": 17,
+            "charts_above_profile": 60,
+            "charts_below_profile": 4
+          },
+          "cautious": {
+            "target": 38089,
+            "other_sheet": 301,
+            "unlabeled": 749,
+            "outside": 5330,
+            "charts_touching_other": 16,
+            "charts_above_profile": 38,
+            "charts_below_profile": 25
+          }
+        }
+      },
+      "10192_03024_02256": {
+        "charts": 84,
+        "attempted": 57936,
+        "eligible": 55664,
+        "methods": {
+          "profile": {
+            "target": 48535,
+            "other_sheet": 710,
+            "unlabeled": 6419,
+            "outside": 0,
+            "charts_touching_other": 31,
+            "charts_above_profile": 0,
+            "charts_below_profile": 0
+          },
+          "flow": {
+            "target": 46777,
+            "other_sheet": 673,
+            "unlabeled": 8214,
+            "outside": 0,
+            "charts_touching_other": 26,
+            "charts_above_profile": 21,
+            "charts_below_profile": 61
+          },
+          "center": {
+            "target": 52231,
+            "other_sheet": 1366,
+            "unlabeled": 2067,
+            "outside": 0,
+            "charts_touching_other": 38,
+            "charts_above_profile": 77,
+            "charts_below_profile": 4
+          },
+          "cautious": {
+            "target": 49801,
+            "other_sheet": 701,
+            "unlabeled": 1295,
+            "outside": 3867,
+            "charts_touching_other": 32,
+            "charts_above_profile": 59,
+            "charts_below_profile": 21
+          }
+        }
+      },
+      "10192_03280_03536": {
+        "charts": 68,
+        "attempted": 47448,
+        "eligible": 45769,
+        "methods": {
+          "profile": {
+            "target": 35349,
+            "other_sheet": 340,
+            "unlabeled": 10080,
+            "outside": 0,
+            "charts_touching_other": 11,
+            "charts_above_profile": 0,
+            "charts_below_profile": 0
+          },
+          "flow": {
+            "target": 33909,
+            "other_sheet": 214,
+            "unlabeled": 11646,
+            "outside": 0,
+            "charts_touching_other": 11,
+            "charts_above_profile": 14,
+            "charts_below_profile": 54
+          },
+          "center": {
+            "target": 40233,
+            "other_sheet": 710,
+            "unlabeled": 4826,
+            "outside": 0,
+            "charts_touching_other": 14,
+            "charts_above_profile": 66,
+            "charts_below_profile": 1
+          },
+          "cautious": {
+            "target": 36456,
+            "other_sheet": 349,
+            "unlabeled": 2803,
+            "outside": 6161,
+            "charts_touching_other": 12,
+            "charts_above_profile": 51,
+            "charts_below_profile": 16
+          }
+        }
+      },
+      "10192_03792_05072": {
+        "charts": 82,
+        "attempted": 55704,
+        "eligible": 55351,
+        "methods": {
+          "profile": {
+            "target": 52259,
+            "other_sheet": 319,
+            "unlabeled": 2773,
+            "outside": 0,
+            "charts_touching_other": 25,
+            "charts_above_profile": 0,
+            "charts_below_profile": 0
+          },
+          "flow": {
+            "target": 51278,
+            "other_sheet": 307,
+            "unlabeled": 3766,
+            "outside": 0,
+            "charts_touching_other": 28,
+            "charts_above_profile": 17,
+            "charts_below_profile": 52
+          },
+          "center": {
+            "target": 52555,
+            "other_sheet": 2301,
+            "unlabeled": 495,
+            "outside": 0,
+            "charts_touching_other": 46,
+            "charts_above_profile": 44,
+            "charts_below_profile": 24
+          },
+          "cautious": {
+            "target": 50821,
+            "other_sheet": 1524,
+            "unlabeled": 289,
+            "outside": 2717,
+            "charts_touching_other": 41,
+            "charts_above_profile": 29,
+            "charts_below_profile": 40
+          }
+        }
+      },
+      "01744_02512_05072": {
+        "charts": 52,
+        "attempted": 35496,
+        "eligible": 35230,
+        "methods": {
+          "profile": {
+            "target": 31023,
+            "other_sheet": 8,
+            "unlabeled": 4199,
+            "outside": 0,
+            "charts_touching_other": 1,
+            "charts_above_profile": 0,
+            "charts_below_profile": 0
+          },
+          "flow": {
+            "target": 30588,
+            "other_sheet": 4,
+            "unlabeled": 4638,
+            "outside": 0,
+            "charts_touching_other": 2,
+            "charts_above_profile": 14,
+            "charts_below_profile": 28
+          },
+          "center": {
+            "target": 33859,
+            "other_sheet": 29,
+            "unlabeled": 1342,
+            "outside": 0,
+            "charts_touching_other": 1,
+            "charts_above_profile": 41,
+            "charts_below_profile": 1
+          },
+          "cautious": {
+            "target": 30494,
+            "other_sheet": 0,
+            "unlabeled": 722,
+            "outside": 4014,
+            "charts_touching_other": 0,
+            "charts_above_profile": 22,
+            "charts_below_profile": 21
+          }
+        }
+      }
+    }
+  },
+  "vc3d": {
+    "overall": {
+      "charts": 48,
+      "attempted": 30800,
+      "eligible": 30210,
+      "common": 30179,
+      "methods": {
+        "profile": {
+          "target": 27545,
+          "other_sheet": 55,
+          "unlabeled": 2610,
+          "outside": 0,
+          "charts_touching_other": 7,
+          "charts_above_profile": 0,
+          "charts_below_profile": 0
+        },
+        "flow": {
+          "target": 26476,
+          "other_sheet": 37,
+          "unlabeled": 3697,
+          "outside": 0,
+          "charts_touching_other": 3,
+          "charts_above_profile": 7,
+          "charts_below_profile": 32
+        },
+        "center": {
+          "target": 29100,
+          "other_sheet": 197,
+          "unlabeled": 913,
+          "outside": 0,
+          "charts_touching_other": 9,
+          "charts_above_profile": 38,
+          "charts_below_profile": 3
+        },
+        "cautious": {
+          "target": 27405,
+          "other_sheet": 137,
+          "unlabeled": 536,
+          "outside": 2132,
+          "charts_touching_other": 9,
+          "charts_above_profile": 22,
+          "charts_below_profile": 18
+        },
+        "growpatch": {
+          "target": 26147,
+          "other_sheet": 56,
+          "unlabeled": 3976,
+          "outside": 31,
+          "charts_touching_other": 4,
+          "charts_above_profile": 13,
+          "charts_below_profile": 27
+        }
+      },
+      "shared": {
+        "profile": {
+          "target": 27518,
+          "other_sheet": 55,
+          "unlabeled": 2606,
+          "outside": 0,
+          "charts_touching_other": 7,
+          "charts_above_profile": 0,
+          "charts_below_profile": 0
+        },
+        "flow": {
+          "target": 26451,
+          "other_sheet": 37,
+          "unlabeled": 3691,
+          "outside": 0,
+          "charts_touching_other": 3,
+          "charts_above_profile": 7,
+          "charts_below_profile": 32
+        },
+        "center": {
+          "target": 29075,
+          "other_sheet": 197,
+          "unlabeled": 907,
+          "outside": 0,
+          "charts_touching_other": 9,
+          "charts_above_profile": 38,
+          "charts_below_profile": 3
+        },
+        "cautious": {
+          "target": 27393,
+          "other_sheet": 137,
+          "unlabeled": 536,
+          "outside": 2113,
+          "charts_touching_other": 9,
+          "charts_above_profile": 22,
+          "charts_below_profile": 18
+        },
+        "growpatch": {
+          "target": 26147,
+          "other_sheet": 56,
+          "unlabeled": 3976,
+          "outside": 0,
+          "charts_touching_other": 4,
+          "charts_above_profile": 13,
+          "charts_below_profile": 27
+        }
+      }
+    },
+    "regions": {
+      "01744_02512_03024": {
+        "charts": 8,
+        "attempted": 4840,
+        "eligible": 4615,
+        "common": 4615,
+        "methods": {
+          "profile": {
+            "target": 3944,
+            "other_sheet": 33,
+            "unlabeled": 638,
+            "outside": 0,
+            "charts_touching_other": 3,
+            "charts_above_profile": 0,
+            "charts_below_profile": 0
+          },
+          "flow": {
+            "target": 3866,
+            "other_sheet": 28,
+            "unlabeled": 721,
+            "outside": 0,
+            "charts_touching_other": 1,
+            "charts_above_profile": 2,
+            "charts_below_profile": 4
+          },
+          "center": {
+            "target": 4355,
+            "other_sheet": 79,
+            "unlabeled": 181,
+            "outside": 0,
+            "charts_touching_other": 4,
+            "charts_above_profile": 7,
+            "charts_below_profile": 0
+          },
+          "cautious": {
+            "target": 3987,
+            "other_sheet": 36,
+            "unlabeled": 83,
+            "outside": 509,
+            "charts_touching_other": 4,
+            "charts_above_profile": 5,
+            "charts_below_profile": 2
+          },
+          "growpatch": {
+            "target": 3978,
+            "other_sheet": 4,
+            "unlabeled": 633,
+            "outside": 0,
+            "charts_touching_other": 1,
+            "charts_above_profile": 4,
+            "charts_below_profile": 2
+          }
+        },
+        "shared": {
+          "profile": {
+            "target": 3944,
+            "other_sheet": 33,
+            "unlabeled": 638,
+            "outside": 0,
+            "charts_touching_other": 3,
+            "charts_above_profile": 0,
+            "charts_below_profile": 0
+          },
+          "flow": {
+            "target": 3866,
+            "other_sheet": 28,
+            "unlabeled": 721,
+            "outside": 0,
+            "charts_touching_other": 1,
+            "charts_above_profile": 2,
+            "charts_below_profile": 4
+          },
+          "center": {
+            "target": 4355,
+            "other_sheet": 79,
+            "unlabeled": 181,
+            "outside": 0,
+            "charts_touching_other": 4,
+            "charts_above_profile": 7,
+            "charts_below_profile": 0
+          },
+          "cautious": {
+            "target": 3987,
+            "other_sheet": 36,
+            "unlabeled": 83,
+            "outside": 509,
+            "charts_touching_other": 4,
+            "charts_above_profile": 5,
+            "charts_below_profile": 2
+          },
+          "growpatch": {
+            "target": 3978,
+            "other_sheet": 4,
+            "unlabeled": 633,
+            "outside": 0,
+            "charts_touching_other": 1,
+            "charts_above_profile": 4,
+            "charts_below_profile": 2
+          }
+        }
+      },
+      "02000_02512_02256": {
+        "charts": 8,
+        "attempted": 4972,
+        "eligible": 4695,
+        "common": 4695,
+        "methods": {
+          "profile": {
+            "target": 4207,
+            "other_sheet": 3,
+            "unlabeled": 485,
+            "outside": 0,
+            "charts_touching_other": 1,
+            "charts_above_profile": 0,
+            "charts_below_profile": 0
+          },
+          "flow": {
+            "target": 4051,
+            "other_sheet": 6,
+            "unlabeled": 638,
+            "outside": 0,
+            "charts_touching_other": 1,
+            "charts_above_profile": 1,
+            "charts_below_profile": 6
+          },
+          "center": {
+            "target": 4472,
+            "other_sheet": 25,
+            "unlabeled": 198,
+            "outside": 0,
+            "charts_touching_other": 1,
+            "charts_above_profile": 7,
+            "charts_below_profile": 1
+          },
+          "cautious": {
+            "target": 4109,
+            "other_sheet": 23,
+            "unlabeled": 99,
+            "outside": 464,
+            "charts_touching_other": 1,
+            "charts_above_profile": 3,
+            "charts_below_profile": 4
+          },
+          "growpatch": {
+            "target": 4106,
+            "other_sheet": 5,
+            "unlabeled": 584,
+            "outside": 0,
+            "charts_touching_other": 1,
+            "charts_above_profile": 2,
+            "charts_below_profile": 6
+          }
+        },
+        "shared": {
+          "profile": {
+            "target": 4207,
+            "other_sheet": 3,
+            "unlabeled": 485,
+            "outside": 0,
+            "charts_touching_other": 1,
+            "charts_above_profile": 0,
+            "charts_below_profile": 0
+          },
+          "flow": {
+            "target": 4051,
+            "other_sheet": 6,
+            "unlabeled": 638,
+            "outside": 0,
+            "charts_touching_other": 1,
+            "charts_above_profile": 1,
+            "charts_below_profile": 6
+          },
+          "center": {
+            "target": 4472,
+            "other_sheet": 25,
+            "unlabeled": 198,
+            "outside": 0,
+            "charts_touching_other": 1,
+            "charts_above_profile": 7,
+            "charts_below_profile": 1
+          },
+          "cautious": {
+            "target": 4109,
+            "other_sheet": 23,
+            "unlabeled": 99,
+            "outside": 464,
+            "charts_touching_other": 1,
+            "charts_above_profile": 3,
+            "charts_below_profile": 4
+          },
+          "growpatch": {
+            "target": 4106,
+            "other_sheet": 5,
+            "unlabeled": 584,
+            "outside": 0,
+            "charts_touching_other": 1,
+            "charts_above_profile": 2,
+            "charts_below_profile": 6
+          }
+        }
+      },
+      "07376_03024_04304": {
+        "charts": 8,
+        "attempted": 5236,
+        "eligible": 5220,
+        "common": 5211,
+        "methods": {
+          "profile": {
+            "target": 4903,
+            "other_sheet": 0,
+            "unlabeled": 317,
+            "outside": 0,
+            "charts_touching_other": 0,
+            "charts_above_profile": 0,
+            "charts_below_profile": 0
+          },
+          "flow": {
+            "target": 4703,
+            "other_sheet": 3,
+            "unlabeled": 514,
+            "outside": 0,
+            "charts_touching_other": 1,
+            "charts_above_profile": 1,
+            "charts_below_profile": 7
+          },
+          "center": {
+            "target": 5148,
+            "other_sheet": 0,
+            "unlabeled": 72,
+            "outside": 0,
+            "charts_touching_other": 0,
+            "charts_above_profile": 7,
+            "charts_below_profile": 0
+          },
+          "cautious": {
+            "target": 4942,
+            "other_sheet": 0,
+            "unlabeled": 63,
+            "outside": 215,
+            "charts_touching_other": 0,
+            "charts_above_profile": 4,
+            "charts_below_profile": 3
+          },
+          "growpatch": {
+            "target": 4665,
+            "other_sheet": 0,
+            "unlabeled": 546,
+            "outside": 9,
+            "charts_touching_other": 0,
+            "charts_above_profile": 3,
+            "charts_below_profile": 4
+          }
+        },
+        "shared": {
+          "profile": {
+            "target": 4894,
+            "other_sheet": 0,
+            "unlabeled": 317,
+            "outside": 0,
+            "charts_touching_other": 0,
+            "charts_above_profile": 0,
+            "charts_below_profile": 0
+          },
+          "flow": {
+            "target": 4694,
+            "other_sheet": 3,
+            "unlabeled": 514,
+            "outside": 0,
+            "charts_touching_other": 1,
+            "charts_above_profile": 1,
+            "charts_below_profile": 7
+          },
+          "center": {
+            "target": 5139,
+            "other_sheet": 0,
+            "unlabeled": 72,
+            "outside": 0,
+            "charts_touching_other": 0,
+            "charts_above_profile": 7,
+            "charts_below_profile": 0
+          },
+          "cautious": {
+            "target": 4933,
+            "other_sheet": 0,
+            "unlabeled": 63,
+            "outside": 215,
+            "charts_touching_other": 0,
+            "charts_above_profile": 4,
+            "charts_below_profile": 3
+          },
+          "growpatch": {
+            "target": 4665,
+            "other_sheet": 0,
+            "unlabeled": 546,
+            "outside": 0,
+            "charts_touching_other": 0,
+            "charts_above_profile": 3,
+            "charts_below_profile": 4
+          }
+        }
+      },
+      "08400_04304_03024": {
+        "charts": 8,
+        "attempted": 5302,
+        "eligible": 5300,
+        "common": 5278,
+        "methods": {
+          "profile": {
+            "target": 4703,
+            "other_sheet": 0,
+            "unlabeled": 597,
+            "outside": 0,
+            "charts_touching_other": 0,
+            "charts_above_profile": 0,
+            "charts_below_profile": 0
+          },
+          "flow": {
+            "target": 4303,
+            "other_sheet": 0,
+            "unlabeled": 997,
+            "outside": 0,
+            "charts_touching_other": 0,
+            "charts_above_profile": 0,
+            "charts_below_profile": 7
+          },
+          "center": {
+            "target": 4991,
+            "other_sheet": 0,
+            "unlabeled": 309,
+            "outside": 0,
+            "charts_touching_other": 0,
+            "charts_above_profile": 8,
+            "charts_below_profile": 0
+          },
+          "cautious": {
+            "target": 4571,
+            "other_sheet": 0,
+            "unlabeled": 199,
+            "outside": 530,
+            "charts_touching_other": 0,
+            "charts_above_profile": 3,
+            "charts_below_profile": 5
+          },
+          "growpatch": {
+            "target": 4120,
+            "other_sheet": 0,
+            "unlabeled": 1158,
+            "outside": 22,
+            "charts_touching_other": 0,
+            "charts_above_profile": 2,
+            "charts_below_profile": 5
+          }
+        },
+        "shared": {
+          "profile": {
+            "target": 4685,
+            "other_sheet": 0,
+            "unlabeled": 593,
+            "outside": 0,
+            "charts_touching_other": 0,
+            "charts_above_profile": 0,
+            "charts_below_profile": 0
+          },
+          "flow": {
+            "target": 4287,
+            "other_sheet": 0,
+            "unlabeled": 991,
+            "outside": 0,
+            "charts_touching_other": 0,
+            "charts_above_profile": 0,
+            "charts_below_profile": 7
+          },
+          "center": {
+            "target": 4975,
+            "other_sheet": 0,
+            "unlabeled": 303,
+            "outside": 0,
+            "charts_touching_other": 0,
+            "charts_above_profile": 8,
+            "charts_below_profile": 0
+          },
+          "cautious": {
+            "target": 4568,
+            "other_sheet": 0,
+            "unlabeled": 199,
+            "outside": 511,
+            "charts_touching_other": 0,
+            "charts_above_profile": 3,
+            "charts_below_profile": 5
+          },
+          "growpatch": {
+            "target": 4120,
+            "other_sheet": 0,
+            "unlabeled": 1158,
+            "outside": 0,
+            "charts_touching_other": 0,
+            "charts_above_profile": 2,
+            "charts_below_profile": 5
+          }
+        }
+      },
+      "09168_02768_02768": {
+        "charts": 8,
+        "attempted": 5236,
+        "eligible": 5212,
+        "common": 5212,
+        "methods": {
+          "profile": {
+            "target": 4770,
+            "other_sheet": 11,
+            "unlabeled": 431,
+            "outside": 0,
+            "charts_touching_other": 2,
+            "charts_above_profile": 0,
+            "charts_below_profile": 0
+          },
+          "flow": {
+            "target": 4619,
+            "other_sheet": 0,
+            "unlabeled": 593,
+            "outside": 0,
+            "charts_touching_other": 0,
+            "charts_above_profile": 2,
+            "charts_below_profile": 5
+          },
+          "center": {
+            "target": 5056,
+            "other_sheet": 23,
+            "unlabeled": 133,
+            "outside": 0,
+            "charts_touching_other": 3,
+            "charts_above_profile": 7,
+            "charts_below_profile": 1
+          },
+          "cautious": {
+            "target": 4766,
+            "other_sheet": 16,
+            "unlabeled": 74,
+            "outside": 356,
+            "charts_touching_other": 3,
+            "charts_above_profile": 5,
+            "charts_below_profile": 3
+          },
+          "growpatch": {
+            "target": 4445,
+            "other_sheet": 4,
+            "unlabeled": 763,
+            "outside": 0,
+            "charts_touching_other": 1,
+            "charts_above_profile": 1,
+            "charts_below_profile": 7
+          }
+        },
+        "shared": {
+          "profile": {
+            "target": 4770,
+            "other_sheet": 11,
+            "unlabeled": 431,
+            "outside": 0,
+            "charts_touching_other": 2,
+            "charts_above_profile": 0,
+            "charts_below_profile": 0
+          },
+          "flow": {
+            "target": 4619,
+            "other_sheet": 0,
+            "unlabeled": 593,
+            "outside": 0,
+            "charts_touching_other": 0,
+            "charts_above_profile": 2,
+            "charts_below_profile": 5
+          },
+          "center": {
+            "target": 5056,
+            "other_sheet": 23,
+            "unlabeled": 133,
+            "outside": 0,
+            "charts_touching_other": 3,
+            "charts_above_profile": 7,
+            "charts_below_profile": 1
+          },
+          "cautious": {
+            "target": 4766,
+            "other_sheet": 16,
+            "unlabeled": 74,
+            "outside": 356,
+            "charts_touching_other": 3,
+            "charts_above_profile": 5,
+            "charts_below_profile": 3
+          },
+          "growpatch": {
+            "target": 4445,
+            "other_sheet": 4,
+            "unlabeled": 763,
+            "outside": 0,
+            "charts_touching_other": 1,
+            "charts_above_profile": 1,
+            "charts_below_profile": 7
+          }
+        }
+      },
+      "10192_03024_05072": {
+        "charts": 8,
+        "attempted": 5214,
+        "eligible": 5168,
+        "common": 5168,
+        "methods": {
+          "profile": {
+            "target": 5018,
+            "other_sheet": 8,
+            "unlabeled": 142,
+            "outside": 0,
+            "charts_touching_other": 1,
+            "charts_above_profile": 0,
+            "charts_below_profile": 0
+          },
+          "flow": {
+            "target": 4934,
+            "other_sheet": 0,
+            "unlabeled": 234,
+            "outside": 0,
+            "charts_touching_other": 0,
+            "charts_above_profile": 1,
+            "charts_below_profile": 3
+          },
+          "center": {
+            "target": 5078,
+            "other_sheet": 70,
+            "unlabeled": 20,
+            "outside": 0,
+            "charts_touching_other": 1,
+            "charts_above_profile": 2,
+            "charts_below_profile": 1
+          },
+          "cautious": {
+            "target": 5030,
+            "other_sheet": 62,
+            "unlabeled": 18,
+            "outside": 58,
+            "charts_touching_other": 1,
+            "charts_above_profile": 2,
+            "charts_below_profile": 1
+          },
+          "growpatch": {
+            "target": 4833,
+            "other_sheet": 43,
+            "unlabeled": 292,
+            "outside": 0,
+            "charts_touching_other": 1,
+            "charts_above_profile": 1,
+            "charts_below_profile": 3
+          }
+        },
+        "shared": {
+          "profile": {
+            "target": 5018,
+            "other_sheet": 8,
+            "unlabeled": 142,
+            "outside": 0,
+            "charts_touching_other": 1,
+            "charts_above_profile": 0,
+            "charts_below_profile": 0
+          },
+          "flow": {
+            "target": 4934,
+            "other_sheet": 0,
+            "unlabeled": 234,
+            "outside": 0,
+            "charts_touching_other": 0,
+            "charts_above_profile": 1,
+            "charts_below_profile": 3
+          },
+          "center": {
+            "target": 5078,
+            "other_sheet": 70,
+            "unlabeled": 20,
+            "outside": 0,
+            "charts_touching_other": 1,
+            "charts_above_profile": 2,
+            "charts_below_profile": 1
+          },
+          "cautious": {
+            "target": 5030,
+            "other_sheet": 62,
+            "unlabeled": 18,
+            "outside": 58,
+            "charts_touching_other": 1,
+            "charts_above_profile": 2,
+            "charts_below_profile": 1
+          },
+          "growpatch": {
+            "target": 4833,
+            "other_sheet": 43,
+            "unlabeled": 292,
+            "outside": 0,
+            "charts_touching_other": 1,
+            "charts_above_profile": 1,
+            "charts_below_profile": 3
+          }
+        }
+      }
+    }
+  }
+}

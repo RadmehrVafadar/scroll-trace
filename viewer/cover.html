@@ -1,0 +1,49 @@
+<div class="cover-page">
+  <div class="cover-stage">
+    <div class="cover-intro">
+      <p class="cover-kicker">Herculaneum, AD 79</p>
+      <h1>Inside a<br><i>sealed scroll</i></h1>
+      <p class="cover-dek">Vesuvius buried this papyrus nearly 2,000 years ago. Follow one sheet through the folds of an X-ray scan without unrolling it.</p>
+      <div class="cover-actions">
+        <button id="cover-play" type="button">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 3.6a1.2 1.2 0 0 1 1.8-1L17 9a1.2 1.2 0 0 1 0 2L5.8 17.4A1.2 1.2 0 0 1 4 16.4Z"/></svg>
+          Play the trace
+        </button>
+        <button id="cover-lab" type="button">
+          Inspect in 3D
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>
+        </button>
+      </div>
+    </div>
+    <figure class="cover-plate" aria-label="Scroll 1, PHerc. Paris 4">
+      <img id="cover-atlas" hidden src="__PLANE__" width="2044" height="2044" alt="">
+      <canvas id="cover-plane" tabindex="0" role="img" aria-label="A CT cross-section reveals folded papyrus in Scroll 1. Drag or use the arrow keys to move the 3× lens. Home returns to the native patch."></canvas>
+      <button id="cover-pin" type="button" aria-label="Open the marked native patch in the 3D inspector">
+        Native patch
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15 15 5m-9 0h9v9"/></svg>
+      </button>
+      <div class="cover-stamp">
+        <span class="cover-scale">5 mm</span>
+        <p>Scroll 1 <span>/</span> <span>PHerc. Paris 4</span></p>
+        <button type="button" id="cover-lens" aria-label="Hide the 3× lens" title="Hide the 3× lens">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4M6 8.5h5M8.5 6v5"/></svg>
+          <span>Drag the lens</span>
+        </button>
+      </div>
+    </figure>
+  </div>
+  <div class="cover-data" aria-label="Spatial v5 independent test">
+    <div class="cover-test">
+      <strong>Independent test</strong>
+      <span id="cover-count"></span>
+    </div>
+    <dl>
+      <div><dt>On the target sheet</dt><dd id="cover-hits"></dd></div>
+      <div><dt>Wrong-sheet contacts</dt><dd id="cover-contacts"></dd></div>
+    </dl>
+    <button type="button" id="cover-results">
+      View results
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>
+    </button>
+  </div>
+</div>

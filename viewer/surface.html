@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scroll Trace | Surface inspection</title>
+  <style>__CSS__</style>
+  <!-- exhibit styles -->
+</head>
+<body>
+  <!-- exhibit start -->
+  <header>
+    <div class="wrap">
+      <div class="brand">
+        <svg width="32" height="28" viewBox="0 0 32 28" fill="none" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <path d="M2 11c7 1 8-8 15-8 6 0 7 6 13 5"/>
+            <path d="M2 17c7 1 9-8 15-8s7 6 13 5"/>
+            <path d="M2 23c7 1 9-8 15-8s7 6 13 5"/>
+          </g>
+        </svg>
+        Scroll Trace
+      </div>
+      <a id="reading-link" href="#notes">Reading the scan</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="heading">
+      <div>
+        <h1>Surface inspection</h1>
+        <p id="description"></p>
+      </div>
+      <div class="selectors">
+        <label for="case">Patch<select id="case"></select></label>
+        <label for="method">Trace
+          <select id="method">
+            <option value="center">Sheet center</option>
+            <option value="cautious">Cautious</option>
+            <option value="profile">Profile</option>
+            <option value="flow">Optical flow</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <div class="desk">
+      <section aria-labelledby="surface-title">
+        <div class="bar">
+          <h2 id="surface-title">Papyrus surface</h2>
+          <div class="switch">
+            <button id="tilt" type="button" aria-pressed="true">3D</button>
+            <button id="flat" type="button" aria-pressed="false">Flat</button>
+          </div>
+        </div>
+        <div class="stage">
+          <canvas id="mesh" width="960" height="720" tabindex="0" aria-label="Surface reconstructed from CT. Drag or use arrow keys to rotate."></canvas>
+          <span id="ruler"></span><span id="hint">Drag to rotate</span>
+        </div>
+        <div class="rail">
+          <label for="depth">CT offset</label>
+          <input type="range" min="-10" max="10" value="0" id="depth">
+          <output for="depth" id="distance"></output>
+        </div>
+        <div class="bar options">
+          <label><input type="checkbox" id="grid"> Mesh</label>
+          <label><input type="checkbox" id="marks" checked> Marks</label>
+          <label id="flag-control"><input type="checkbox" id="flags"> Risk flags</label>
+          <button type="button" id="reset">Reset view</button>
+        </div>
+      </section>
+      <section aria-labelledby="section-title">
+        <div class="bar">
+          <h2 id="section-title">Cross-section</h2>
+          <div class="step">
+            <button id="prev" aria-label="Previous section">&#8592;</button>
+            <output for="slice" id="position"></output>
+            <button id="next" aria-label="Next section">&#8594;</button>
+          </div>
+        </div>
+        <div class="cuts">
+          <figure><figcaption>Original CT</figcaption><canvas id="raw" width="960" height="480" aria-label="Raw CT cross-section"></canvas></figure>
+          <figure><figcaption id="tracename"></figcaption><canvas id="traced" width="960" height="480" aria-label="Cross-section with surface intersection"></canvas></figure>
+        </div>
+        <div class="rail">
+          <label for="slice">Section</label>
+          <input type="range" min="0" id="slice">
+          <button type="button" id="inspect">Most flagged</button>
+        </div>
+        <div class="bar options">
+          <span><i class="line"></i><span id="primary-key">Trace</span></span>
+          <label><input type="checkbox" id="compare"><i class="line reference" aria-hidden="true"></i><span id="compare-key">Original profile</span></label>
+          <label id="ids"><input type="checkbox" id="labels" checked> <span id="label-key">Sheet IDs</span></label>
+        </div>
+        <p id="axes" hidden>Across the guide left to right · Positive normal offset downward</p>
+        <p id="jump" aria-live="polite" hidden></p>
+      </section>
+    </div>
+    <div class="summary">
+      <div><strong id="summary"></strong><p id="context"></p></div>
+      <button id="export">Save mesh <span>OBJ</span></button>
+    </div>
+    <div id="comparison" hidden>
+      <table>
+        <caption id="denominator"></caption>
+        <thead><tr><th scope="col">Eligible rays</th><th scope="col">Center v2</th><th scope="col">Spatial v5</th></tr></thead>
+        <tbody id="measurements"></tbody>
+      </table>
+      <p id="selection"></p>
+    </div>
+    <details id="notes">
+      <summary>Reading the scan</summary>
+      <p id="legacy-reading">The amber line selects one column on the surface. Both cuts show the same CT pixels at the same contrast. The lower cut adds the trace in mint. Turn on the original profile to compare it in amber. A break in the line means the method left a point blank.</p>
+      <p id="spatial-reading" hidden>Both cuts show the same CT section. The comparison cut overlays the selected trace in mint and Center v2 in amber when enabled. A break means the method left a point blank. White rings locate the endpoints of the largest depth jump. Use the section arrows to view both endpoints when the jump crosses columns.</p>
+      <p>Drag the surface or use the arrow keys to rotate it. Flat view shows the mesh grid in row and column order. CT offset samples material above or below the mesh along the guide normal. It changes the texture only. Save mesh exports the selected surface as an OBJ.</p>
+      <p id="legacy-flags">Risk flags tint the parts of the center mesh that cautious mode withholds. Most flagged takes you to the column with the most such points. These flags use CT alone. They can miss a sheet switch or hide a correct point. Check both the flagged areas and the rest of the surface.</p>
+      <p id="labelhelp">On labeled examples, blue marks the intended manual sheet and pink marks other sheets. Reset view returns to the column with the most wrong-sheet contacts, or the largest gain over the original profile. The totals cover all eligible points outside the guide, including blanks.</p>
+      <p id="spatial-labelhelp" hidden>Blue shows the target sheet. Pink shows other labeled sheets. Untinted CT has no manual label. The table counts eligible rays outside the seed row, including blanks and predictions outside the cube.</p>
+      <p id="source"></p>
+    </details>
+  </main>
+  <!-- exhibit end -->
+  <script type="application/json" id="cases">__CASES__</script>
+  <script>__JS__</script>
+  <!-- exhibit logic -->
+</body>
+</html>
