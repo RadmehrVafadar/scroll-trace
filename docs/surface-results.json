@@ -1,0 +1,284 @@
+{
+  "ct_only": {
+    "overall": {
+      "charts": 244,
+      "attempted": 171552,
+      "eligible": 170575,
+      "straight": {
+        "target": 140049,
+        "other_sheet": 445,
+        "unlabeled": 30081,
+        "outside": 0
+      },
+      "independent_profile": {
+        "target": 121741,
+        "other_sheet": 21115,
+        "unlabeled": 27719,
+        "outside": 0
+      },
+      "farneback": {
+        "target": 150021,
+        "other_sheet": 294,
+        "unlabeled": 20260,
+        "outside": 0
+      },
+      "grown": {
+        "target": 155142,
+        "other_sheet": 370,
+        "unlabeled": 15063,
+        "outside": 0
+      }
+    },
+    "regions": {
+      "00000_02408_04560": {
+        "charts": 38,
+        "attempted": 26040,
+        "eligible": 26040,
+        "straight": {
+          "target": 23930,
+          "other_sheet": 0,
+          "unlabeled": 2110,
+          "outside": 0
+        },
+        "independent_profile": {
+          "target": 19272,
+          "other_sheet": 1574,
+          "unlabeled": 5194,
+          "outside": 0
+        },
+        "farneback": {
+          "target": 25276,
+          "other_sheet": 0,
+          "unlabeled": 764,
+          "outside": 0
+        },
+        "grown": {
+          "target": 25300,
+          "other_sheet": 0,
+          "unlabeled": 740,
+          "outside": 0
+        }
+      },
+      "02256_02512_04816": {
+        "charts": 84,
+        "attempted": 59520,
+        "eligible": 59137,
+        "straight": {
+          "target": 43770,
+          "other_sheet": 183,
+          "unlabeled": 15184,
+          "outside": 0
+        },
+        "independent_profile": {
+          "target": 39345,
+          "other_sheet": 9536,
+          "unlabeled": 10256,
+          "outside": 0
+        },
+        "farneback": {
+          "target": 46464,
+          "other_sheet": 150,
+          "unlabeled": 12523,
+          "outside": 0
+        },
+        "grown": {
+          "target": 49678,
+          "other_sheet": 225,
+          "unlabeled": 9234,
+          "outside": 0
+        }
+      },
+      "07632_03024_04304": {
+        "charts": 48,
+        "attempted": 33552,
+        "eligible": 33501,
+        "straight": {
+          "target": 29062,
+          "other_sheet": 48,
+          "unlabeled": 4391,
+          "outside": 0
+        },
+        "independent_profile": {
+          "target": 24999,
+          "other_sheet": 4235,
+          "unlabeled": 4267,
+          "outside": 0
+        },
+        "farneback": {
+          "target": 31169,
+          "other_sheet": 39,
+          "unlabeled": 2293,
+          "outside": 0
+        },
+        "grown": {
+          "target": 31614,
+          "other_sheet": 57,
+          "unlabeled": 1830,
+          "outside": 0
+        }
+      },
+      "08656_04304_04048": {
+        "charts": 48,
+        "attempted": 34560,
+        "eligible": 34534,
+        "straight": {
+          "target": 27669,
+          "other_sheet": 208,
+          "unlabeled": 6657,
+          "outside": 0
+        },
+        "independent_profile": {
+          "target": 23914,
+          "other_sheet": 4931,
+          "unlabeled": 5689,
+          "outside": 0
+        },
+        "farneback": {
+          "target": 30672,
+          "other_sheet": 105,
+          "unlabeled": 3757,
+          "outside": 0
+        },
+        "grown": {
+          "target": 31844,
+          "other_sheet": 86,
+          "unlabeled": 2604,
+          "outside": 0
+        }
+      },
+      "10448_02512_02256": {
+        "charts": 26,
+        "attempted": 17880,
+        "eligible": 17363,
+        "straight": {
+          "target": 15618,
+          "other_sheet": 6,
+          "unlabeled": 1739,
+          "outside": 0
+        },
+        "independent_profile": {
+          "target": 14211,
+          "other_sheet": 839,
+          "unlabeled": 2313,
+          "outside": 0
+        },
+        "farneback": {
+          "target": 16440,
+          "other_sheet": 0,
+          "unlabeled": 923,
+          "outside": 0
+        },
+        "grown": {
+          "target": 16706,
+          "other_sheet": 2,
+          "unlabeled": 655,
+          "outside": 0
+        }
+      }
+    }
+  },
+  "vc3d": {
+    "overall": {
+      "charts": 32,
+      "eligible": 20420,
+      "common": 20369,
+      "growpatch": {
+        "target_all": 18040,
+        "outside_all": 51,
+        "target_common": 18040,
+        "other_common": 34
+      },
+      "grown": {
+        "target_all": 18315,
+        "outside_all": 0,
+        "target_common": 18281,
+        "other_common": 85
+      }
+    },
+    "regions": {
+      "02256_02512_04816": {
+        "charts": 8,
+        "eligible": 5150,
+        "common": 5134,
+        "growpatch": {
+          "target_all": 3946,
+          "outside_all": 16,
+          "target_common": 3946,
+          "other_common": 11
+        },
+        "grown": {
+          "target_all": 3960,
+          "outside_all": 0,
+          "target_common": 3949,
+          "other_common": 33
+        }
+      },
+      "07632_03024_04304": {
+        "charts": 8,
+        "eligible": 5034,
+        "common": 5034,
+        "growpatch": {
+          "target_all": 4879,
+          "outside_all": 0,
+          "target_common": 4879,
+          "other_common": 0
+        },
+        "grown": {
+          "target_all": 4882,
+          "outside_all": 0,
+          "target_common": 4882,
+          "other_common": 11
+        }
+      },
+      "08656_04304_04048": {
+        "charts": 8,
+        "eligible": 5290,
+        "common": 5287,
+        "growpatch": {
+          "target_all": 4656,
+          "outside_all": 3,
+          "target_common": 4656,
+          "other_common": 1
+        },
+        "grown": {
+          "target_all": 4700,
+          "outside_all": 0,
+          "target_common": 4700,
+          "other_common": 41
+        }
+      },
+      "10448_02512_02256": {
+        "charts": 8,
+        "eligible": 4946,
+        "common": 4914,
+        "growpatch": {
+          "target_all": 4559,
+          "outside_all": 32,
+          "target_common": 4559,
+          "other_common": 22
+        },
+        "grown": {
+          "target_all": 4773,
+          "outside_all": 0,
+          "target_common": 4750,
+          "other_common": 0
+        }
+      }
+    }
+  },
+  "unavailable_for_vc3d": {
+    "00000_02408_04560": "No matching public semantic mask in the source directory."
+  },
+  "illustrated_charts": [
+    {
+      "region": "02256_02512_04816",
+      "index": 3,
+      "target_rate_difference": 0.2916666666666667
+    },
+    {
+      "region": "07632_03024_04304",
+      "index": 13,
+      "target_rate_difference": -0.06048387096774194
+    }
+  ]
+}

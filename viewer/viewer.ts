@@ -272,19 +272,17 @@ type Replay = { threshold: number; gapThreshold: number; textureThreshold: numbe
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) pause();
   });
-  function resultGroup(body: string, name: string, regions: Region[]) {
+  function resultGroup(tableId: string, name: string, regions: Region[]) {
+    const body = element<HTMLTableElement>(tableId).createTBody();
+    const heading = document.createElement("th");
+    heading.scope = "rowgroup";
+    heading.colSpan = 5;
+    heading.textContent = name;
+    body.insertRow().append(heading);
     const sum = (read: (r: Region) => number) => regions.reduce((acc, r) => acc + read(r), 0);
     const names = { step: "Step size", gap: "CT gap", combined: "CT gap + texture" };
     for (const id of ["step", "gap", "combined"] as const) {
-      const row = document.createElement("tr");
-      if (id === "step") {
-        const heading = document.createElement("th");
-        heading.scope = "row";
-        heading.rowSpan = 3;
-        heading.textContent = name;
-        row.append(heading);
-        row.className = "start-group";
-      }
+      const row = body.insertRow();
       const method = document.createElement("th");
       method.scope = "row";
       method.className = "method-name";
@@ -304,16 +302,15 @@ type Replay = { threshold: number; gapThreshold: number; textureThreshold: numbe
         td.textContent = value;
         row.append(td);
       }
-      element(body).append(row);
     }
   }
   element("development-head").append(element("result-head").firstElementChild!.cloneNode(true));
   const fresh = replay.regions.filter(r => replay.fresh.includes(r.cube));
   for (const [i, region] of replay.regions.entries()) {
-    const body = replay.fresh.includes(region.cube) ? "results-body" : "development-body";
-    resultGroup(body, `Test ${String.fromCharCode(65 + i)}`, [region]);
+    const table = replay.fresh.includes(region.cube) ? "test-results" : "development-results";
+    resultGroup(table, `Test ${String.fromCharCode(65 + i)}`, [region]);
   }
-  resultGroup("results-body", "C + D", fresh);
+  resultGroup("test-results", "C + D", fresh);
   const added = fresh.reduce((s, r) => s + r.counts.combined.tp - r.counts.gap.tp, 0);
   const extra = fresh.reduce((s, r) => s + r.counts.combined.fp - r.counts.gap.fp, 0);
   const small = fresh.reduce((s, r) => s + r.combined_by_small_step.reduce((n, c) => n + c.tp + c.fn, 0), 0);

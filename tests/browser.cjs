@@ -39,6 +39,8 @@ async function run() {
     assert.equal(await value("step-value"), "1 px");
     assert.equal(await value("gap-value"), "82.93/100");
     assert.equal(await state(), "caught");
+    const markerFill = id => page.locator(id).evaluate(el => getComputedStyle(el).fill);
+    assert.equal(await markerFill("#point"), await markerFill("#chart-point"));
     await snap("desktop");
     await mode("gap");
     assert.equal(await state(), "missed");
@@ -147,9 +149,11 @@ async function run() {
     assert.equal(await state(), "missed");
     assert.equal(await value("gap-value"), "0.00%");
     assert.ok((await page.locator("#source-files").getAttribute("href")).includes("10192_03792_03792"));
-    assert.deepEqual(await page.locator("#results-body tr:last-child td").allTextContents(), ["0/67", "1/52", "328/564", "836"]);
+    assert.deepEqual(await page.locator("#test-results th[scope=rowgroup]").allTextContents(), ["Test C", "Test D", "C + D"]);
+    assert.deepEqual(await page.locator("#test-results tbody:last-of-type tr:last-child td").allTextContents(), ["0/67", "1/52", "328/564", "836"]);
     await page.locator(".dev-results > summary").click();
-    assert.deepEqual(await page.locator("#development-body tr:last-child td").allTextContents(), ["22/68", "13/21", "37/119", "308"]);
+    assert.deepEqual(await page.locator("#development-results th[scope=rowgroup]").allTextContents(), ["Test A", "Test B"]);
+    assert.deepEqual(await page.locator("#development-results tbody:last-of-type tr:last-child td").allTextContents(), ["22/68", "13/21", "37/119", "308"]);
     await page.locator(".dev-results > summary").click();
     await mode("combined");
     await choose("Test C · 0 px miss");
@@ -160,6 +164,10 @@ async function run() {
       await page.setViewportSize({ width, height: 844 });
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       assert.ok(await page.locator(".results-scroll").first().evaluate(el => el.scrollWidth <= el.clientWidth));
+      const numericCellsFit = await page.locator("#test-results td").evaluateAll(cells =>
+        cells.every(cell => cell.scrollWidth <= cell.clientWidth && cell.getClientRects().length > 0)
+      );
+      assert.ok(numericCellsFit, `A result count overflows at ${width}px`);
       assert.ok(await page.getByLabel("Trace example").isVisible());
       await page.evaluate(() => window.scrollTo(0, 0));
       if (width === 390) await snap("mobile");

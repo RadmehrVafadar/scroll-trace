@@ -30,7 +30,7 @@
     <div class="page-head">
       <div class="intro">
         <h1>Layer jump replay</h1>
-        <p>Follow a tracker across hand-labeled papyrus in Herculaneum Scroll 1.</p>
+        <p>Compare the tracker’s path with hand-labeled sheets of papyrus in Herculaneum Scroll 1.</p>
       </div>
       <div class="example-picker">
         <label for="cases">Trace example</label>
@@ -116,15 +116,14 @@
       <h2 id="validation-title">Tests on untouched regions</h2>
       <p id="validation-summary"></p>
       <div class="results-scroll">
-        <table>
-          <thead id="result-head"><tr><th scope="col">Region</th><th scope="col">Detector</th><th scope="col">0 px caught</th><th scope="col">1 px caught</th><th scope="col">All caught</th><th scope="col">False alarms</th></tr></thead>
-          <tbody id="results-body"></tbody>
+        <table id="test-results" aria-labelledby="validation-title">
+          <thead id="result-head"><tr><th scope="col">Detector</th><th scope="col">0&nbsp;px caught</th><th scope="col">1&nbsp;px caught</th><th scope="col">All caught</th><th scope="col">False alarms</th></tr></thead>
         </table>
       </div>
       <p class="table-note">Counts require an alert at the exact crossing column. Fixed cutoffs are 6 px for step size, 10% for a gap and 63/100 for texture. The slider changes the replay above.</p>
       <details class="dev-results">
-        <summary>Development results for Tests A and B</summary>
-        <div class="results-scroll"><table><thead id="development-head"></thead><tbody id="development-body"></tbody></table></div>
+        <summary id="development-title">Development results for Tests A and B</summary>
+        <div class="results-scroll"><table id="development-results" aria-labelledby="development-title"><thead id="development-head"></thead></table></div>
       </details>
     </section>
     <details id="method">

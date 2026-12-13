@@ -28,7 +28,9 @@ All coordinates in this project are zero-based and local to the cube.
 A column increments the fastest NRRD storage axis, a row increments the second axis, and a section increments the third.
 The first displayed point is a seed, so its displacement is undefined and the chart starts at zero.
 The chart and slider cover the entire selected trace.
+The amber dot marks the same column in the CT image and the detector chart.
 Click the image to move to the nearest displayed trace column or use the arrow buttons for single-column steps.
+The results table groups detectors by test region and gives the combined counts for C and D.
 
 ## Tech
 

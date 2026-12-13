@@ -18,6 +18,9 @@ python ridge_percentile.py holdout      # apply the frozen percentile on H
 python crossing_audit.py calibrate --offline --output docs/flank-calibration.json --h-ranks docs/h-ridge-ranks.csv  # audit H and fit the flank rule
 python crossing_audit.py holdout        # apply the frozen CT rule on I
 python inspect_crossing.py --offline    # render the H crossing and false alarm locally
+python -m pip install -r requirements-surface.txt  # optional surface tools and comparisons
+python surface_example.py outputs/my-scroll1-patch  # grow and inspect a real four-mark surface
+python surface_benchmark.py holdout --output outputs/surface-test.json  # evaluate five disjoint regions
 python diagnose_texture.py --offline    # compare equal-sized A/B fits with the optional training dependencies
 python -m unittest discover -s tests -v  # run unit and real-data checks after building
 python -m unittest discover -s tests -k uniform_ct  # check border behavior on one flat CT section
@@ -42,6 +45,11 @@ ridge_audit.py    Ungated ridge audit on E/F and frozen evaluation on G
 ridge_percentile.py  Regional percentile calibration on E/F and evaluation on G/H
 crossing_audit.py    Per-edge H ranks, CT flank rule and fresh I evaluation
 inspect_crossing.py  Paired CT and sheet-label crops from the H audit
+surface_grow.py      Grow a TIFXYZ sheet from a local CT scan and a guide
+surface_example.py   Rebuild the 2.4-micron Scroll 1 patch and CT views
+surface_benchmark.py  Fixed guide sampling, three CT references and manual-label scoring
+surface_native_benchmark.py  Compare the result with VC3D GrowPatch at the same locations
+surface_report.py    Aggregate the two comparisons and illustrate a gain and a loss
 build.py          Case definitions and single-file build
 viewer/           HTML template, CSS, TypeScript and the compiled viewer
 tests/            Detector, source-data and browser checks
@@ -64,3 +72,4 @@ docs/             Method and data provenance
 - Before testing the regional ridge percentile, read [the percentile experiment](docs/ridge-percentile.md).
 - Before interpreting H's ranks or testing I, read [the flank experiment](docs/flank-validation.md).
 - Before using tracker results to assess mesh review, read [the mesh evidence assessment](docs/mesh-review-evidence.md).
+- Before changing the surface grower or evaluating a new region, read [the four-mark experiment](docs/surface-growth.md).

@@ -11,6 +11,14 @@ Switch the detector between **CT gap + texture** and **CT gap contrast** to see 
 - Scrub or click a column, hide the manual labels, and inspect both sides of a crossing.
 - Adjust a detector cutoff and compare its decisions with the frozen benchmark in the results table.
 
+## Grow a surface from four marks
+
+The surface tool turns four points along a papyrus sheet into a small mesh that VC3D can read.
+It can read just the neighborhood of those points from a public scan URL.
+On five held-back Scroll 1 regions, 90.95% of its scored points landed on the intended sheet, compared with 87.95% for optical flow.
+It also landed on a different labeled sheet 370 times, compared with 294 for optical flow.
+The walkthrough rebuilds a real patch and includes the comparison with VC3D GrowPatch. [Surface instructions and results](docs/surface-growth.md)
+
 ## Results
 
 The texture model learned from the original cube and regions A and B.
